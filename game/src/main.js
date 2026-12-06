@@ -136,8 +136,11 @@ function frame(now) {
   if (!shot) G.t += dt;
   for (const click of input.clicks.splice(0)) {
     if (shot) continue;
-    if (G.screen === 'title') handleTitleClick(click);
-    else if (G.overlay === 'ending') handleEndingClick();
+    if (G.screen === 'title') {
+      handleTitleClick(click);
+      // Clicks queued behind the one that started the game belong to the title, not the harbour.
+      if (G.screen !== 'title') break;
+    } else if (G.overlay === 'ending') handleEndingClick();
     else handleClick(G, click);
   }
   for (const key of input.keys.splice(0)) {

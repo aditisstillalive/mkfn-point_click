@@ -48,6 +48,8 @@ async function click(x, y, button = 'left') {
 }
 async function choose(text) {
   await settle();
+  const where = await G(() => ({ room: gullhaven.s.room, wren: [gullhaven.wren.x, gullhaven.wren.y], open: !!gullhaven.choices }));
+  if (!where.open) throw new Error(`no dialogue open for "${text}" in ${where.room} at ${where.wren}`);
   const i = await page.evaluate((t) => gullhaven.choices.options.findIndex((o) => o.includes(t)), text);
   if (i < 0) throw new Error(`no choice "${text}"`);
   await page.keyboard.press(String(i + 1));
@@ -68,6 +70,7 @@ async function expectRoom(id) {
 const solved = () => G(() => gullhaven.s.solved.slice());
 
 await page.mouse.click(640, 460);
+await page.waitForTimeout(300);
 await settle();
 await click(338, 500); // Tamsin
 await choose('herring, please');

@@ -122,7 +122,84 @@ export function liveChandlery(ctx, s, t) {
   ctx.restore();
   glow(ctx, 1035, 400, 260 * f, '#ff9a40', 0.45);
   glow(ctx, 640, 120, 160, '#ffcf8a', 0.15);
+  drawHangingLantern(ctx, 330, t);
+  drawHangingLantern(ctx, 900, t + 1.3);
+  drawBosun(ctx, t);
   if (s.flags.pane) glow(ctx, 850, 190, 40, s.flags.pane === 'green' ? '#7dffb0' : '#ff6a5a', 0.8);
+}
+
+/** A ship's lantern swinging gently on its chain from the ceiling beam. */
+function drawHangingLantern(ctx, x, t) {
+  const sway = Math.sin(t * 1.1) * 0.05;
+  ctx.save();
+  ctx.translate(x, 70);
+  ctx.rotate(sway);
+  ctx.strokeStyle = '#1b1426';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.lineTo(0, 34);
+  ctx.stroke();
+  ctx.fillStyle = '#2a2228';
+  ctx.beginPath();
+  ctx.moveTo(-14, 40);
+  ctx.lineTo(0, 30);
+  ctx.lineTo(14, 40);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = '#ffd27a';
+  ctx.fillRect(-11, 40, 22, 28);
+  ctx.strokeRect(-11, 40, 22, 28);
+  ctx.fillStyle = '#2a2228';
+  ctx.fillRect(-13, 66, 26, 5);
+  ctx.restore();
+  glow(ctx, x + sway * 60, 125, 150, '#ffb45a', 0.4 + Math.sin(t * 9) * 0.03);
+}
+
+/** Bosun, Pell's cat, curled asleep on the barrel by the door; his tail tip twitches. */
+function drawBosun(ctx, t) {
+  ctx.save();
+  ctx.translate(70, 488);
+  ctx.fillStyle = '#d98a3a';
+  ctx.strokeStyle = '#1b1426';
+  ctx.lineWidth = 2;
+  const breathe = Math.sin(t * 1.5) * 1.2;
+  ctx.beginPath();
+  ctx.ellipse(0, -10, 34, 14 + breathe, 0, Math.PI, 0);
+  ctx.lineTo(34, 0);
+  ctx.lineTo(-34, 0);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.ellipse(-26, -12, 13, 11, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  for (const ex of [-34, -20]) {
+    ctx.beginPath();
+    ctx.moveTo(ex, -20);
+    ctx.lineTo(ex + 3, -30);
+    ctx.lineTo(ex + 8, -21);
+    ctx.fill();
+    ctx.stroke();
+  }
+  ctx.strokeStyle = '#1b1426';
+  ctx.beginPath();
+  ctx.moveTo(-32, -12);
+  ctx.quadraticCurveTo(-29, -9, -26, -12);
+  ctx.moveTo(-24, -12);
+  ctx.quadraticCurveTo(-21, -9, -18, -12);
+  ctx.stroke();
+  ctx.fillStyle = '#a85a1a';
+  for (const sx of [-6, 6, 18]) ctx.fillRect(sx, -20 - breathe, 4, 10);
+  ctx.strokeStyle = '#d98a3a';
+  ctx.lineWidth = 7;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(30, -4);
+  ctx.quadraticCurveTo(46, 6, 36 + Math.sin(t * 3) * 4, 16);
+  ctx.stroke();
+  ctx.restore();
 }
 
 /** The counter stands in front of Pell, so it is drawn after the characters. */

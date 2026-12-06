@@ -3,7 +3,7 @@
 // Every answer is written for its object, so wrong guesses still tell a bit of the story.
 
 import { CONVERSATIONS } from './dialogue.js';
-import { hasItem, isSolved, remember, remembers } from '../core/state.js';
+import { hasItem, isSolved, remembers } from '../core/state.js';
 
 const say = (line) => async (api) => api.say('wren', line);
 
@@ -134,6 +134,22 @@ export const SCRIPTS = {
     },
     act: (api) => SCRIPTS['chandlery.ledger'].look(api),
     use: say('I won’t scribble in Pell’s ledger.'),
+  },
+
+  'chandlery.bosun': {
+    look: say('Bosun, Pell’s cat, asleep on the barrel. He has been asleep since about last Tuesday.'),
+    act: async (api) => {
+      api.sound('click');
+      await api.say('wren', 'I scratch Bosun behind the ears. He purrs like a very small outboard motor.');
+      if (!remembers(api.s, 'pell', 'Gave Bosun a scratch')) {
+        await api.say('pell', 'He doesn’t let just anyone do that, you know.');
+        api.remember('pell', 'Gave Bosun a scratch', 0);
+      }
+    },
+    use: async (api, item) => {
+      if (item === 'herring') return api.say('wren', 'Bosun opens one eye at the herring. Sorry, Bosun. The Admiral needs it more.');
+      return api.say('wren', 'Bosun is not interested in anything that isn’t fish.');
+    },
   },
 
   // ---------- Tide pools ----------
@@ -371,5 +387,3 @@ export const SCRIPTS = {
 export function scriptFor(roomId, spotId) {
   return SCRIPTS[`${roomId}.${spotId}`] ?? {};
 }
-
-export { remember };

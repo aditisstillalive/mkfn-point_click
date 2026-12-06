@@ -36,7 +36,8 @@ export const ROOMS = {
       { id: 'jars', name: 'Shelf of jars', verb: 'look', rect: [360, 110, 210, 170], stand: [460, 548], face: -1 },
       { id: 'window', name: 'Window', verb: 'look', rect: [770, 110, 140, 160], stand: [820, 548], face: 1 },
       { id: 'ledger', name: "Pell's ledger", verb: 'look', rect: [420, 380, 120, 40], stand: [470, 560], face: 1 },
-      { id: 'toHarbour', name: 'Back to the harbour', verb: 'exit', to: 'harbour', rect: [40, 250, 112, 290], stand: [170, 580], face: -1 },
+      { id: 'bosun', name: 'Bosun (a cat)', verb: 'use', rect: [28, 446, 96, 50], stand: [190, 590], face: -1 },
+      { id: 'toHarbour', name: 'Back to the harbour', verb: 'exit', to: 'harbour', rect: [40, 250, 112, 190], stand: [170, 580], face: -1 },
     ],
   },
   tidepools: {
