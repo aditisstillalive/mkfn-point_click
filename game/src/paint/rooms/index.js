@@ -1,6 +1,4 @@
-// Room painter registry: for each room, the one-off background painting (cached to an offscreen
-// canvas), the live layer drawn each frame, an optional front layer over the characters, and the
-// colour of the light that rims Wren there.
+// Room painter registry: cached background, live layer, front layer, rim light.
 
 import { makeRng, hashString } from '../../core/rng.js';
 import { paintHarbour, liveHarbour, harbourLight } from './harbour.js';
@@ -21,7 +19,6 @@ export const ROOM_PAINTERS = {
 
 const cache = {};
 
-/** Paint a room once into an offscreen canvas; later calls reuse it. */
 export function roomBackground(id) {
   if (!cache[id]) {
     const c = document.createElement('canvas');
@@ -33,7 +30,6 @@ export function roomBackground(id) {
   return cache[id];
 }
 
-/** Small copies of each painting for the journal's chart page. */
 export function roomThumbnails(ids) {
   const out = {};
   for (const id of ids) {

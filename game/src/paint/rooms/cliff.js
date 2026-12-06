@@ -1,8 +1,7 @@
-// The Cliff Path: wind-combed grass, Orrin's memorial stone, the Admiral's crag, and the foot of the
-// banded lighthouse filling the right of the frame. Focal point: the tower door, lit by the last sun.
+// Cliff Path: wind-combed grass, Orrin's stone, the gull's crag, the banded tower.
 
 import { wash, glow, stars, clouds, gulls, water, paintShape, rectPath, polyPath, finish, strokes } from '../brush.js';
-import { drawFog } from './harbour.js';
+import { drawFog } from '../brush.js';
 
 export const cliffLight = '#ffb878';
 
@@ -12,16 +11,13 @@ export function paintCliff(ctx, rng) {
   clouds(ctx, rng, { y: 120, count: 10, color: '#5a4a7a', light: '#e0a0a0' });
   clouds(ctx, rng, { y: 280, count: 6, color: '#c07070', light: '#ffd0a0' });
   water(ctx, rng, { y: 356, h: 110, top: '#d89070', bottom: '#2a2a52', glints: ['#ffd0a0', '#8a90c0'] });
-  // Cliff edge and grass slope.
   paintShape(ctx, rng, polyPath([[0, 420], [200, 402], [420, 430], [680, 420], [900, 440], [1280, 430], [1280, 640], [0, 640]]), '#3a4a3a', {
     texture: ['#4a5e40', '#2a3a2a', '#5a6a46', '#6a7a50'], box: [0, 400, 1280, 240], count: 1500, angle: -1.2, spread: 0.25, len: [8, 26], width: [1.5, 3],
   });
   wash(ctx, 0, 400, 1280, 240, [[0, 'rgba(240,150,110,0.15)'], [1, 'rgba(10,8,20,0.45)']]);
-  // The path itself.
   paintShape(ctx, rng, polyPath([[0, 600], [300, 560], [700, 552], [1060, 520], [1100, 530], [760, 600], [300, 640], [0, 640]]), '#8a7a6a', {
     texture: ['#9a8a76', '#6a5a4c', '#b09a80'], box: [0, 510, 1100, 130], count: 260, spread: 0.3,
   });
-  // The crag and nest.
   paintShape(ctx, rng, polyPath([[640, 430], [670, 300], [700, 240], [840, 230], [880, 300], [900, 430]]), '#3a3448', {
     texture: ['#4a4258', '#2a2436', '#5a5068'], box: [640, 230, 260, 200], count: 260, angle: 1.3, edge: '#120e1a',
   });
@@ -34,7 +30,6 @@ export function paintCliff(ctx, rng) {
     ctx.arc(bx, by, 5, 0, Math.PI * 2);
     ctx.fill();
   }
-  // Memorial stone.
   paintShape(ctx, rng, (c) => {
     c.moveTo(380, 506);
     c.lineTo(384, 404);
@@ -51,7 +46,6 @@ export function paintCliff(ctx, rng) {
   ctx.fillText('he knew', 425, 466);
   ctx.fillText('the way home', 425, 478);
   ctx.textAlign = 'left';
-  // Signpost.
   paintShape(ctx, rng, rectPath(236, 390, 10, 150), '#4a3426', { edge: '#1b1426' });
   paintShape(ctx, rng, polyPath([[196, 400], [276, 400], [290, 414], [276, 428], [196, 428]]), '#8a6a44', { edge: '#1b1426' });
   paintShape(ctx, rng, polyPath([[286, 440], [206, 440], [192, 454], [206, 468], [286, 468]]), '#7a5a3a', { edge: '#1b1426' });
@@ -59,7 +53,6 @@ export function paintCliff(ctx, rng) {
   ctx.font = 'bold 13px Georgia, serif';
   ctx.fillText('LIGHT →', 206, 419);
   ctx.fillText('← HARBOUR', 206, 459);
-  // The lighthouse: white and rust-red bands, climbing out of the frame.
   paintShape(ctx, rng, polyPath([[1040, 520], [1070, -10], [1230, -10], [1262, 520]]), '#e8e0d4', {
     texture: ['#f4ece0', '#c8bcb0', '#d8ccc0'], box: [1040, -10, 222, 530], count: 500, angle: Math.PI / 2, spread: 0.05, edge: '#1b1426', edgeWidth: 3,
   });
@@ -80,15 +73,12 @@ export function paintCliff(ctx, rng) {
   ctx.lineTo(1262, 520);
   ctx.fill();
   ctx.restore();
-  // Steps up to the door.
   for (let i = 0; i < 3; i++) paintShape(ctx, rng, rectPath(1060 - i * 8, 500 + i * 10, 140 + i * 16, 12), '#7a7488', { edge: '#1b1426', edgeWidth: 1.5 });
-  // Grass tufts in the foreground.
   strokes(ctx, rng, [0, 580, 1280, 60], { count: 260, colors: ['#5a6a40', '#3a4a2a', '#7a8a56'], len: [14, 34], width: [2, 3.5], angle: -1.5, spread: 0.35, alpha: [0.5, 0.9] });
   finish(ctx, rng);
 }
 
 export function liveCliff(ctx, s, t) {
-  // Door: arched, dark wood, open once the key turns.
   ctx.save();
   ctx.strokeStyle = '#1b1426';
   ctx.lineWidth = 3;
@@ -131,7 +121,6 @@ export function liveCliff(ctx, s, t) {
     ctx.fillStyle = '#d9a73a';
     ctx.fillRect(782, 234, 18, 5);
   }
-  // Wind in the grass.
   ctx.save();
   ctx.strokeStyle = 'rgba(200,210,160,0.25)';
   ctx.lineWidth = 2;

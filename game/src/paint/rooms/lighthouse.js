@@ -1,5 +1,4 @@
-// The lighthouse ground floor: a round stone room, a shaft of moonlight through the one window,
-// the spiral stair climbing away to the right. Focal point: the moonlit keeper's desk and log.
+// Lighthouse ground floor: round stone room, moon shaft on the keeper's desk.
 
 import { wash, glow, paintShape, rectPath, polyPath, finish, strokes } from '../brush.js';
 
@@ -7,7 +6,6 @@ export const lighthouseLight = '#a8c0ff';
 
 export function paintLighthouse(ctx, rng) {
   wash(ctx, 0, 0, 1280, 540, [[0, '#14162a'], [0.6, '#2a2c44'], [1, '#3a3850']]);
-  // Curved stone courses.
   ctx.save();
   for (let row = 0; row < 15; row++) {
     const y = 20 + row * 36;
@@ -32,7 +30,6 @@ export function paintLighthouse(ctx, rng) {
   }
   ctx.restore();
   strokes(ctx, rng, [0, 0, 1280, 540], { count: 900, colors: ['#5a5a76', '#22243a', '#4a5a5a'], len: [6, 18], width: [1.5, 3.5], spread: 1.5, alpha: [0.15, 0.35] });
-  // Window with moonlight.
   paintShape(ctx, rng, (c) => c.roundRect(540, 90, 90, 130, 40), '#1a2450', { edge: '#0a0a16', edgeWidth: 6 });
   ctx.fillStyle = '#e8ecff';
   ctx.beginPath();
@@ -52,7 +49,6 @@ export function paintLighthouse(ctx, rng) {
   ctx.closePath();
   ctx.fill();
   ctx.restore();
-  // Open door to the cliff, night outside.
   paintShape(ctx, rng, (c) => {
     c.moveTo(40, 540);
     c.lineTo(40, 340);
@@ -60,7 +56,6 @@ export function paintLighthouse(ctx, rng) {
     c.lineTo(150, 540);
     c.closePath();
   }, '#26305a', { texture: ['#3a4478', '#1a2040', '#8a5a6a'], box: [40, 285, 110, 255], count: 60, edge: '#0a0a16', edgeWidth: 5 });
-  // Spiral stair: wedge steps rising to the right and out of frame.
   for (let i = 0; i < 12; i++) {
     const x = 980 + Math.sin(i * 0.5) * 60 + i * 10;
     const y = 520 - i * 38;
@@ -73,7 +68,6 @@ export function paintLighthouse(ctx, rng) {
   ctx.moveTo(920, 480);
   ctx.bezierCurveTo(1000, 380, 1100, 300, 1160, 60);
   ctx.stroke();
-  // Oil drum.
   paintShape(ctx, rng, (c) => c.roundRect(194, 392, 104, 150, 10), '#3a5a4a', { texture: ['#4a6a5a', '#2a4a3a', '#8a5a3a'], box: [194, 392, 104, 150], count: 90, angle: Math.PI / 2, edge: '#0e0e1a' });
   ctx.fillStyle = '#22382e';
   ctx.fillRect(194, 420, 104, 8);
@@ -81,7 +75,6 @@ export function paintLighthouse(ctx, rng) {
   ctx.fillStyle = '#e8d8a8';
   ctx.font = 'bold 14px Georgia, serif';
   ctx.fillText('LAMP OIL', 212, 466);
-  // Desk and log.
   paintShape(ctx, rng, rectPath(410, 440, 200, 16), '#6a4430', { edge: '#0e0e1a' });
   for (const lx of [420, 590]) paintShape(ctx, rng, rectPath(lx, 456, 12, 84), '#4a2e20', { edge: '#0e0e1a' });
   paintShape(ctx, rng, polyPath([[440, 438], [500, 420], [560, 438], [500, 446]]), '#efe2bd', { edge: '#2a1a14' });
@@ -95,14 +88,11 @@ export function paintLighthouse(ctx, rng) {
   }
   ctx.fillStyle = '#2a1a14';
   ctx.fillRect(576, 420, 4, 20);
-  // Shelf for the matchbox.
   paintShape(ctx, rng, rectPath(620, 336, 130, 10), '#5a3a28', { edge: '#0e0e1a' });
   for (const [bx, w, c] of [[628, 10, '#8a3a2a'], [700, 14, '#3a5a8a'], [718, 10, '#6a7a3a']]) paintShape(ctx, rng, rectPath(bx, 300, w, 36), c, { edge: '#0e0e1a', edgeWidth: 1.5 });
-  // Coat hook and Hobb's oilskin.
   ctx.fillStyle = '#c9a040';
   ctx.fillRect(796, 196, 14, 8);
   paintShape(ctx, rng, polyPath([[800, 200], [770, 230], [760, 400], [850, 404], [840, 230]]), '#d4a12e', { texture: ['#e2b23a', '#a87a1a'], box: [760, 200, 90, 210], count: 80, angle: Math.PI / 2, edge: '#1b1426' });
-  // Flagstone floor.
   wash(ctx, 0, 540, 1280, 100, [[0, '#3a3a4e'], [1, '#22222e']]);
   for (let row = 0; row < 4; row++) {
     const y = 540 + row * 26;
@@ -129,7 +119,6 @@ export function liveLighthouse(ctx, s, t) {
     ctx.restore();
   }
   glow(ctx, 500, 430, 120, '#8aa0ff', 0.2 + Math.sin(t * 0.8) * 0.05);
-  // Dust motes in the moon shaft.
   ctx.save();
   ctx.fillStyle = 'rgba(220,230,255,0.5)';
   for (let i = 0; i < 24; i++) {

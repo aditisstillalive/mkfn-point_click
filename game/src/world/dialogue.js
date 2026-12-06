@@ -1,9 +1,7 @@
-// Conversations with Gullhaven's three locals. Each greeting changes with what the character remembers,
-// and each menu offers only what Wren has a reason to say right now.
+// Conversations with the three locals; greetings and menus change with their memories.
 
 import { hasItem, remembers, isSolved } from '../core/state.js';
 
-/** Run a menu until an option returns 'bye'. Options: { text, if?: (s)=>bool, run: async (api)=>void|'bye' }. */
 async function menu(api, options) {
   for (;;) {
     const open = options.filter((o) => !o.if || o.if(api.s));

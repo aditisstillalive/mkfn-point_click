@@ -1,12 +1,10 @@
-// The ending: the harbour seen from the sea at night, the lighthouse beam sweeping in the pane's
-// colour, the ferry coming in (or turning away), the story's last lines, and the gallery of all three
-// endings with the night's tally.
+// The ending: lighthouse beam, ferry, story card, night tally and the gallery of endings.
 
 import { card, font, wrap, caption } from './text.js';
 import { ENDINGS } from '../world/endings.js';
 import { PUZZLE_CHAIN } from '../world/puzzles.js';
 import { ROOM_ORDER } from '../world/rooms.js';
-import { memoryCount } from './hud.js';
+import { memoryCount } from '../core/state.js';
 import { glow, rgba } from '../paint/brush.js';
 
 export function drawEnding(ctx, G, harbourBg) {
@@ -17,7 +15,6 @@ export function drawEnding(ctx, G, harbourBg) {
   ctx.drawImage(harbourBg, 0, 0);
   ctx.fillStyle = 'rgba(6,8,26,0.55)';
   ctx.fillRect(0, 0, 1280, 640);
-  // The beam, sweeping from the lighthouse lantern.
   const lx = 903;
   const ly = 118;
   const a = Math.PI * 0.9 + Math.sin(age * 0.7) * 0.55;
@@ -35,7 +32,6 @@ export function drawEnding(ctx, G, harbourBg) {
   ctx.fill();
   ctx.globalCompositeOperation = 'source-over';
   glow(ctx, lx, ly, 110, end.beam, 0.9);
-  // The ferry: two lamps and a dark hull on the water.
   const home = end.id !== 'longway';
   const fx = home ? 520 - Math.min(age, 8) * 22 : 520 + Math.min(age, 8) * 40;
   ctx.fillStyle = '#0e0c1c';
@@ -52,7 +48,6 @@ export function drawEnding(ctx, G, harbourBg) {
   glow(ctx, fx + 40, 372, 40, home ? '#7dffb0' : '#ff6a5a', 0.8);
   ctx.restore();
 
-  // Story card.
   card(ctx, 60, 70, 600, 380);
   ctx.save();
   ctx.font = font(15, 'bold');
@@ -73,7 +68,6 @@ export function drawEnding(ctx, G, harbourBg) {
   }
   ctx.restore();
 
-  // Night's tally.
   const tally = [
     ['Puzzles', `${s.solved.length}/${PUZZLE_CHAIN.length}`],
     ['Rooms', `${s.visited.length}/${ROOM_ORDER.length}`],
@@ -95,7 +89,6 @@ export function drawEnding(ctx, G, harbourBg) {
     ctx.restore();
   });
 
-  // Gallery of all three endings.
   caption(ctx, `Endings found: ${s.endingsSeen.length} of ${ENDINGS.length}`, 700, 284, { size: 20, weight: 'bold' });
   ENDINGS.forEach((e, i) => {
     const cx = 700 + i * 186;
@@ -120,9 +113,12 @@ export function drawEnding(ctx, G, harbourBg) {
       ctx.fillText('?', cx + 86, cy + 82);
     }
     ctx.textAlign = 'center';
-    ctx.font = font(15, 'bold');
     ctx.fillStyle = seen ? '#fff0cc' : '#8a809a';
-    ctx.fillText(seen ? e.title : 'Not yet found', cx + 86, cy + 122);
+    const title = seen ? e.title : 'Not yet found';
+    let size = 15;
+    do ctx.font = font(size--, 'bold');
+    while (ctx.measureText(title).width > 156 && size > 9);
+    ctx.fillText(title, cx + 86, cy + 122);
     ctx.font = font(12);
     ctx.fillText(e.id === 'homecoming' ? 'green + kind' : e.id === 'quietquay' ? 'green, but unkind' : 'the red pane', cx + 86, cy + 140);
     ctx.restore();

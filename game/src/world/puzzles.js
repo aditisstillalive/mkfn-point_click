@@ -1,5 +1,4 @@
-// The puzzle chain: ten steps, each one prompted by something a character says or a page Wren reads.
-// `hint` is the story clue that points at the step; `needs` lists the steps that must come first.
+// The ten-step puzzle chain, each step with the story clue that points at it.
 
 export const PUZZLE_CHAIN = [
   { id: 'brief', title: 'Hear Tamsin out', room: 'harbour', needs: [], hint: 'The ferrywoman knows why the lamp is dark.' },
@@ -13,7 +12,3 @@ export const PUZZLE_CHAIN = [
   { id: 'matches', title: 'Dry the matches', room: 'chandlery', needs: ['door'], hint: 'The tower matches are damp. Pell’s stove is hot.' },
   { id: 'lamp', title: 'Relight the lamp', room: 'lamproom', needs: ['oil', 'glass', 'matches'], hint: 'Oil, a coloured pane, and a flame.' },
 ];
-
-export function stepById(id) {
-  return PUZZLE_CHAIN.find((s) => s.id === id);
-}

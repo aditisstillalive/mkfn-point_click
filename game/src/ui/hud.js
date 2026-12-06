@@ -1,15 +1,11 @@
-// The top telemetry strip (room, rooms explored, puzzle steps, memories, endings) and the toasts
-// that pop when Wren gains an item, solves a step, or someone files a memory away.
+// Top telemetry strip and the toasts for items, solved steps and new memories.
 
 import { font, pill } from './text.js';
 import { ROOMS, ROOM_ORDER } from '../world/rooms.js';
 import { PUZZLE_CHAIN } from '../world/puzzles.js';
 import { ENDINGS } from '../world/endings.js';
 import { drawIcon } from '../paint/icons.js';
-
-export function memoryCount(s) {
-  return s.memory.tamsin.length + s.memory.pell.length + s.memory.admiral.length;
-}
+import { memoryCount } from '../core/state.js';
 
 export function drawHud(ctx, G) {
   const s = G.s;
@@ -48,14 +44,13 @@ export function drawToasts(ctx, G) {
     const y = 60 + i * 44 - Math.max(0, 0.2 - age) * 60;
     const bg = t.solved ? 'rgba(40,90,60,0.9)' : t.memory ? 'rgba(80,50,100,0.9)' : 'rgba(20,16,36,0.9)';
     const border = t.solved ? '#8ff0b0' : t.memory ? '#e0b0ff' : '#ffd27a';
-    const w = pill(ctx, 1268 - 330, y, `   ${t.text}`, { size: 17, bg, border });
+    pill(ctx, 1268 - 330, y, `   ${t.text}`, { size: 17, bg, border });
     if (t.item) drawIcon(ctx, t.item, 1268 - 330 + 16, y + 14, 0.42);
     else {
       ctx.fillStyle = border;
       ctx.font = font(16, 'bold');
       ctx.fillText(t.solved ? '✔' : '✦', 1268 - 330 + 9, y + 20);
     }
-    void w;
     ctx.restore();
   });
 }

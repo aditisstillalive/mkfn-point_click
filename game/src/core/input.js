@@ -22,13 +22,9 @@ export function createInput(canvas, view) {
     if (['Tab', ' ', 'ArrowUp', 'ArrowDown'].includes(e.key)) e.preventDefault();
     input.keys.push(e.key);
   });
-  window.addEventListener('keyup', (e) => {
-    if (e.key === 'Tab') input.keys.push('TabUp');
-  });
   return input;
 }
 
-/** Letterbox the fixed frame into the window, crisp on high-DPI screens. */
 export function fitView(canvas, view) {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   view.cssW = window.innerWidth;

@@ -1,8 +1,7 @@
-// A cursor that says what will answer back: an eye, a hand, a speech bubble, a cog, an exit arrow,
-// or the held item itself, with the action spelled out beside it.
+// A cursor that says what answers back: eye, hand, bubble, cog, exit arrow or held item.
 
 import { drawIcon } from '../paint/icons.js';
-import { pill } from './text.js';
+import { pill, font } from './text.js';
 
 function eye(ctx) {
   ctx.beginPath();
@@ -120,9 +119,18 @@ export function drawCursor(ctx, G, mouse) {
     ctx.restore();
   } else pointer(ctx);
   ctx.restore();
-  if (label) {
-    const x = Math.min(mouse.x + 22, 1280 - 12 - label.length * 9);
-    const y = mouse.y + 18 > 610 ? mouse.y - 50 : mouse.y + 20;
-    pill(ctx, x, y, label, { size: 16 });
-  }
+  const box = cursorLabelBox(ctx, G, mouse);
+  if (box) pill(ctx, box[0], box[1], label, { size: 16 });
+}
+
+export function cursorLabelBox(ctx, G, mouse) {
+  const label = G.cursor?.label;
+  if (!label || !mouse.inside) return null;
+  ctx.save();
+  ctx.font = font(16, 'bold');
+  const w = ctx.measureText(label).width + 18;
+  ctx.restore();
+  const x = Math.max(6, Math.min(mouse.x + 22, 1274 - w));
+  const y = mouse.y + 18 > 610 ? mouse.y - 50 : mouse.y + 20;
+  return [x, y, w, 28];
 }

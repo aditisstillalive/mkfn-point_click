@@ -1,6 +1,4 @@
-// What happens when Wren looks at, takes, uses or gives something to each hotspot.
-// Keyed `room.spot`; `look` runs on right-click, `act` on left-click, `use(api, item)` with a held item.
-// Every answer is written for its object, so wrong guesses still tell a bit of the story.
+// Look / act / use answers for every hotspot, written for each object.
 
 import { CONVERSATIONS } from './dialogue.js';
 import { hasItem, isSolved, remembers } from '../core/state.js';
@@ -8,7 +6,6 @@ import { hasItem, isSolved, remembers } from '../core/state.js';
 const say = (line) => async (api) => api.say('wren', line);
 
 export const SCRIPTS = {
-  // ---------- Harbour ----------
   'harbour.tamsin': {
     look: say('Tamsin. Ferrywoman, forty winters on this quay. Smells of tar and peppermint.'),
     act: (api) => CONVERSATIONS.tamsin(api),
@@ -28,7 +25,6 @@ export const SCRIPTS = {
     look: async (api) => {
       await api.say('wren', 'The Dabchick. Tamsin rows her out to guide the ferry in, once the lamp is lit.');
     },
-    act: (api) => SCRIPTS['harbour.boat'].look(api),
     use: say('Tamsin would have my ears if I put anything in her boat.'),
   },
   'harbour.bell': {
@@ -51,7 +47,6 @@ export const SCRIPTS = {
       api.give('herring');
       api.solve('herring');
       api.remember('tamsin', 'Took a herring without asking', -1);
-      api.sound('pickup');
       await api.say('tamsin', 'Oi! ...I saw that.');
     },
     use: say('I’m not putting that in with the fish.'),
@@ -61,24 +56,20 @@ export const SCRIPTS = {
       await api.say('wren', '“FERRY: fog-run tonight. Watch for the green light.”');
       await api.say('wren', 'Underneath, in Hobb’s scrawl: “Lamp oil at Pell’s. Do NOT feed the Admiral.”');
     },
-    act: (api) => SCRIPTS['harbour.notice'].look(api),
     use: say('Pinning that up won’t help anybody.'),
   },
   'harbour.lighthouse': {
     look: say('Dark as a closed eye. Mum’s ferry is out there somewhere in the fog.'),
-    act: (api) => SCRIPTS['harbour.lighthouse'].look(api),
     use: say('It’s a mile up a cliff. I’ll need to walk there.'),
   },
   'harbour.lamppost': {
     look: say('The quay lamp. Tiny and brave. The lighthouse should be doing this, only bigger.'),
-    act: (api) => SCRIPTS['harbour.lamppost'].look(api),
     use: async (api, item) => {
       if (item === 'dampmatches') return api.say('wren', 'The glass is sealed. I can’t get the matches near the flame.');
       return api.say('wren', 'Nothing to do with that here.');
     },
   },
 
-  // ---------- Chandlery ----------
   'chandlery.pell': {
     look: say('Pell, the chandler. Tall as a mast and blind as a mole without his spectacles.'),
     act: (api) => CONVERSATIONS.pell(api),
@@ -125,14 +116,12 @@ export const SCRIPTS = {
   },
   'chandlery.window': {
     look: say('Through the salt crust: the dark lighthouse, and fog rolling in like milk.'),
-    act: (api) => SCRIPTS['chandlery.window'].look(api),
     use: say('The window doesn’t need anything.'),
   },
   'chandlery.ledger': {
     look: async (api) => {
       await api.say('wren', 'Pell’s ledger. “Hobb: oil ration, 1 flask, held until called for.”');
     },
-    act: (api) => SCRIPTS['chandlery.ledger'].look(api),
     use: say('I won’t scribble in Pell’s ledger.'),
   },
 
@@ -152,7 +141,6 @@ export const SCRIPTS = {
     },
   },
 
-  // ---------- Tide pools ----------
   'tidepools.pool': {
     look: async (api) => {
       if (!api.s.flags.gotSpecs) await api.say('wren', 'Something glints at the bottom of the deep pool. Two round somethings, on a bridge.');
@@ -181,7 +169,6 @@ export const SCRIPTS = {
       api.s.flags.gotGlass = true;
       api.give('greenpane');
       api.solve('glass');
-      api.sound('pickup');
       await api.say('wren', 'A pane of green glass, worn smooth! The lamp’s lost pane, washed all the way down here.');
     },
     use: say('Better to just pick it up.'),
@@ -202,11 +189,9 @@ export const SCRIPTS = {
       await api.say('wren', 'The ribs of the Bittern. Orrin Vale’s boat. It went down the winter the lamp failed once before.');
       api.s.flags.sawWreck = true;
     },
-    act: (api) => SCRIPTS['tidepools.wreck'].look(api),
     use: say('Let it rest.'),
   },
 
-  // ---------- Cliff path ----------
   'cliff.stone': {
     look: async (api) => {
       await api.say('wren', '“ORRIN VALE. Ferryman. He knew the way home in any fog.”');
@@ -215,7 +200,6 @@ export const SCRIPTS = {
         await api.say('wren', 'Tamsin’s husband. She never says his name.');
       }
     },
-    act: (api) => SCRIPTS['cliff.stone'].look(api),
     use: say('The stone doesn’t need anything from me but remembering.'),
   },
   'cliff.admiral': {
@@ -253,7 +237,6 @@ export const SCRIPTS = {
   },
   'cliff.sign': {
     look: say('“HARBOUR ←   → LIGHT.” Someone has added “GULLS ↑” in chalk.'),
-    act: (api) => SCRIPTS['cliff.sign'].look(api),
     use: say('The sign is pointing well enough already.'),
   },
   'cliff.door': {
@@ -275,7 +258,6 @@ export const SCRIPTS = {
     },
   },
 
-  // ---------- Lighthouse ground floor ----------
   'lighthouse.drum': {
     look: say('The oil drum. Empty: rings like a bell when I knock. Pell has the ration.'),
     act: say('Bonnng. Definitely empty.'),
@@ -288,7 +270,6 @@ export const SCRIPTS = {
       api.s.flags.readLog = true;
       api.s.flags.knowsGreen = true;
     },
-    act: (api) => SCRIPTS['lighthouse.log'].look(api),
     use: say('The log is for writing in, and I don’t know Hobb’s handwriting.'),
   },
   'lighthouse.matchbox': {
@@ -296,7 +277,6 @@ export const SCRIPTS = {
     act: async (api) => {
       api.s.flags.gotMatches = true;
       api.give('dampmatches');
-      api.sound('pickup');
       await api.say('wren', 'Damp right through. These wouldn’t light a birthday candle.');
     },
     use: say('Better to just take them.'),
@@ -307,7 +287,6 @@ export const SCRIPTS = {
     use: say('Hobb’s pockets are full enough.'),
   },
 
-  // ---------- Lamp room ----------
   'lamproom.lens': {
     look: async (api) => {
       const f = api.s.flags;
@@ -353,19 +332,21 @@ export const SCRIPTS = {
     },
   },
   'lamproom.rack': {
-    look: say('A rack for coloured panes. Only the red one is left in it.'),
+    look: async (api) => api.say('wren', api.s.flags.gotRed ? 'An empty rack for coloured panes.' : 'A rack for coloured panes. Only the red one is left in it.'),
     act: async (api) => {
+      if (api.s.flags.gotRed) return api.say('wren', 'The rack is empty now.');
       api.s.flags.gotRed = true;
       api.give('redpane');
       api.sound('glass');
       await api.say('wren', 'I take the red pane. Red means keep away, though...');
     },
     use: async (api, item) => {
-      if (item === 'redpane' || item === 'greenpane') {
+      if (item === 'redpane') {
         api.take(item);
-        if (item === 'redpane') api.s.flags.gotRed = false;
+        api.s.flags.gotRed = false;
         return api.say('wren', 'Back in the rack it goes.');
       }
+      if (item === 'greenpane') return api.say('wren', 'Not in the rack. That one belongs in the lamp.');
       return api.say('wren', 'The rack only holds panes.');
     },
   },
@@ -373,17 +354,14 @@ export const SCRIPTS = {
     look: async (api) => {
       await api.say('wren', 'Through the telescope: two tiny lights in the fog, rocking. The ferry! It’s waiting for a signal.');
     },
-    act: (api) => SCRIPTS['lamproom.telescope'].look(api),
     use: say('The telescope works best with an eye in it.'),
   },
   'lamproom.sea': {
     look: say('Fog to the horizon, and the black teeth of the Gullhaven rocks underneath it.'),
-    act: (api) => SCRIPTS['lamproom.sea'].look(api),
     use: say('I can’t throw that far.'),
   },
 };
 
-/** A hotspot with no script still answers in Wren's voice. */
 export function scriptFor(roomId, spotId) {
   return SCRIPTS[`${roomId}.${spotId}`] ?? {};
 }

@@ -1,6 +1,4 @@
-// The cast, drawn live each frame so they can walk, talk and breathe. Each character is built to read
-// by silhouette alone: Wren's floppy cone hat and streaming scarf, Tamsin's wide sou'wester and barrel
-// coat, Pell's lamp-post height and stoop, the Admiral's huge puffed chest.
+// The cast, drawn live and built to read by silhouette: Wren, Tamsin, Pell, the Admiral.
 
 const INK = '#1b1426';
 
@@ -22,7 +20,6 @@ function shadow(ctx, w) {
   ctx.fill();
 }
 
-/** Wren, the apprentice mapmaker. Feet at the origin, about 170 px tall at scale 1. */
 export function drawWren(ctx, { x, y, scale = 1, face = 1, phase = 0, moving = false, t = 0, talking = false, light = '#ffb45a' }) {
   ctx.save();
   ctx.translate(x, y);
@@ -31,7 +28,6 @@ export function drawWren(ctx, { x, y, scale = 1, face = 1, phase = 0, moving = f
   ctx.scale(face, 1);
   const swing = moving ? Math.sin(phase) : 0;
   const bob = moving ? Math.abs(Math.cos(phase)) * 3 : Math.sin(t * 2) * 1.2;
-  // Legs: striped stockings and boots.
   for (const side of [-1, 1]) {
     const a = swing * 0.45 * side;
     ctx.save();
@@ -50,11 +46,9 @@ export function drawWren(ctx, { x, y, scale = 1, face = 1, phase = 0, moving = f
     ctx.restore();
   }
   ctx.translate(0, -bob);
-  // Satchel strap and bag on the back hip.
   blob(ctx, '#7a4a26', (c) => c.roundRect(-30, -96, 26, 30, 6));
   ctx.fillStyle = '#d9a25c';
   ctx.fillRect(-26, -90, 18, 3);
-  // Duffel coat.
   blob(ctx, '#2f4f7a', (c) => {
     c.moveTo(-18, -118);
     c.quadraticCurveTo(-26, -80, -24, -58);
@@ -64,14 +58,12 @@ export function drawWren(ctx, { x, y, scale = 1, face = 1, phase = 0, moving = f
   });
   ctx.fillStyle = '#e8d6a8';
   for (const ty of [-104, -92, -80]) ctx.fillRect(2, ty, 9, 3);
-  // Arm swinging, mitten at the end.
   ctx.save();
   ctx.translate(4, -112);
   ctx.rotate(moving ? -swing * 0.5 : talking ? -0.5 + Math.sin(t * 6) * 0.15 : 0.08);
   blob(ctx, '#2a456c', (c) => c.roundRect(-6, 0, 12, 40, 6));
   blob(ctx, '#c9452f', (c) => c.arc(0, 42, 7, 0, Math.PI * 2));
   ctx.restore();
-  // Head.
   blob(ctx, '#f2c9a0', (c) => c.ellipse(2, -136, 17, 18, 0, 0, Math.PI * 2));
   ctx.fillStyle = '#e48a7a';
   ctx.beginPath();
@@ -86,7 +78,6 @@ export function drawWren(ctx, { x, y, scale = 1, face = 1, phase = 0, moving = f
     ctx.ellipse(12, -128, 3, 2.5, 0, 0, Math.PI * 2);
     ctx.fill();
   }
-  // Red scarf: knot at the neck and a long tail streaming behind.
   const wave = Math.sin(t * 5 + phase) * 6;
   blob(ctx, '#d23a2c', (c) => {
     c.moveTo(-14, -124);
@@ -104,7 +95,6 @@ export function drawWren(ctx, { x, y, scale = 1, face = 1, phase = 0, moving = f
   });
   ctx.fillStyle = '#f6e2b0';
   ctx.fillRect(-60, -103 + wave, 3, 9);
-  // Floppy cone hat in mustard wool with a pompom: the silhouette people remember.
   const flop = Math.sin(t * 3 + phase * 0.5) * 3;
   blob(ctx, '#d9a033', (c) => {
     c.moveTo(-16, -146);
@@ -117,7 +107,6 @@ export function drawWren(ctx, { x, y, scale = 1, face = 1, phase = 0, moving = f
   ctx.fillStyle = '#b07a1e';
   ctx.fillRect(-17, -152, 38, 8);
   blob(ctx, '#f4ead2', (c) => c.arc(36 + flop, -194, 7, 0, Math.PI * 2));
-  // Rim light from the nearest lamp.
   ctx.globalCompositeOperation = 'lighter';
   ctx.strokeStyle = light;
   ctx.globalAlpha = 0.35;
@@ -129,7 +118,6 @@ export function drawWren(ctx, { x, y, scale = 1, face = 1, phase = 0, moving = f
   ctx.restore();
 }
 
-/** Tamsin the ferrywoman: wide sou'wester, barrel-shaped yellow oilskin, pipe. */
 export function drawTamsin(ctx, { x, y, scale = 1, face = 1, t = 0, talking = false }) {
   ctx.save();
   ctx.translate(x, y);
@@ -152,7 +140,6 @@ export function drawTamsin(ctx, { x, y, scale = 1, face = 1, t = 0, talking = fa
   ctx.moveTo(0, -124);
   ctx.lineTo(0, -36);
   ctx.stroke();
-  // Arms folded across the belly.
   blob(ctx, '#d4a12e', (c) => c.roundRect(-30, -96 - breathe, 60, 16, 8));
   blob(ctx, '#e8bf96', (c) => c.ellipse(0, -142, 19, 18, 0, 0, Math.PI * 2));
   ctx.fillStyle = INK;
@@ -165,14 +152,12 @@ export function drawTamsin(ctx, { x, y, scale = 1, face = 1, t = 0, talking = fa
   ctx.moveTo(4, -133 + (talking && Math.sin(t * 16) > 0 ? 2 : 0));
   ctx.lineTo(14, -134);
   ctx.stroke();
-  // Grey curls under the hat.
   ctx.fillStyle = '#c9c4cc';
   for (const [hx, hy] of [[-18, -146], [-14, -138], [-20, -132]]) {
     ctx.beginPath();
     ctx.arc(hx, hy, 6, 0, Math.PI * 2);
     ctx.fill();
   }
-  // Pipe with a curl of smoke.
   blob(ctx, '#5a3420', (c) => {
     c.moveTo(12, -134);
     c.lineTo(28, -130);
@@ -191,7 +176,6 @@ export function drawTamsin(ctx, { x, y, scale = 1, face = 1, t = 0, talking = fa
     else ctx.lineTo(sx, sy);
   }
   ctx.stroke();
-  // Sou'wester: wide brim that flares at the back.
   blob(ctx, '#e8b838', (c) => {
     c.moveTo(-44, -150);
     c.quadraticCurveTo(-30, -160, -16, -160);
@@ -204,14 +188,12 @@ export function drawTamsin(ctx, { x, y, scale = 1, face = 1, t = 0, talking = fa
   ctx.restore();
 }
 
-/** Pell the chandler: very tall, stooped, long apron, spectacles once Wren returns them. */
 export function drawPell(ctx, { x, y, scale = 1, face = 1, t = 0, talking = false, specs = false }) {
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(scale, scale);
   ctx.scale(face, 1);
   const sway = Math.sin(t * 1.2) * 2;
-  // Long legs in grey trousers, boots at the floor.
   for (const lx of [-10, 6]) {
     blob(ctx, '#4a4452', (c) => c.rect(lx, -104, 11, 100));
     blob(ctx, '#2a1a14', (c) => c.roundRect(lx - 2, -10, 20, 10, 3));
@@ -232,7 +214,6 @@ export function drawPell(ctx, { x, y, scale = 1, face = 1, t = 0, talking = fals
     ctx.lineTo(i + 2, -102);
     ctx.stroke();
   }
-  // Long neck stooping forward.
   ctx.save();
   ctx.translate(4, -200);
   ctx.rotate(0.25 + sway * 0.01);
@@ -264,13 +245,11 @@ export function drawPell(ctx, { x, y, scale = 1, face = 1, t = 0, talking = fals
   ctx.lineTo(18, -30);
   ctx.stroke();
   ctx.restore();
-  // Arms resting on the counter.
   blob(ctx, '#3a2c3c', (c) => c.roundRect(10, -186, 12, 70, 6));
   blob(ctx, '#e9c6a6', (c) => c.arc(18, -114, 7, 0, Math.PI * 2));
   ctx.restore();
 }
 
-/** The Admiral: a vast, puffed-up gull with a bottle-cap medal. */
 export function drawAdmiral(ctx, { x, y, scale = 1, face = -1, t = 0, talking = false }) {
   ctx.save();
   ctx.translate(x, y);
@@ -309,7 +288,6 @@ export function drawAdmiral(ctx, { x, y, scale = 1, face = -1, t = 0, talking = 
   ctx.moveTo(24, -86);
   ctx.lineTo(36, -84);
   ctx.stroke();
-  // Bottle-cap medal on a string.
   ctx.strokeStyle = '#c9452f';
   ctx.lineWidth = 2;
   ctx.beginPath();

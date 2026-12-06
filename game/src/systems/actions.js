@@ -1,5 +1,4 @@
 // The verbs scripts are written in: say, choose, give, take, solve, remember, go, end.
-// Each returns at once or as a promise the player's click resolves, so scripts read top to bottom.
 
 import { giveItem, takeItem, markSolved, remember as fileMemory, saveGame } from '../core/state.js';
 import { ITEMS } from '../world/items.js';

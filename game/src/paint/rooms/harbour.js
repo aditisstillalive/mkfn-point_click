@@ -1,14 +1,12 @@
-// Gullhaven Harbour at dusk. Focal point: the dark lighthouse cut out against the last orange of the
-// sky, answered by the warm lantern on Tamsin's boat. Everything else is cool blue so those two pull the eye.
+// Gullhaven Harbour at dusk; focal point the dark lighthouse against the orange sky.
 
-import { wash, glow, stars, clouds, gulls, ridge, water, paintShape, rectPath, polyPath, planks, finish, strokes, rgba, mix } from '../brush.js';
+import { wash, glow, stars, clouds, gulls, ridge, water, paintShape, rectPath, polyPath, planks, finish, strokes, mix, drawFog } from '../brush.js';
 
 export const harbourLight = '#ffb45a';
 
 export function paintHarbour(ctx, rng) {
   wash(ctx, 0, 0, 1280, 345, [[0, '#141738'], [0.42, '#33316a'], [0.72, '#a2566a'], [0.9, '#e88a58'], [1, '#f6b469']]);
   stars(ctx, rng, { y0: 0, y1: 200, count: 140 });
-  // A thin moon high left.
   glow(ctx, 210, 86, 80, '#f8e8c8', 0.35);
   ctx.fillStyle = '#f6ecd6';
   ctx.beginPath();
@@ -20,9 +18,7 @@ export function paintHarbour(ctx, rng) {
   ctx.fill();
   clouds(ctx, rng, { y: 150, count: 9, color: '#6a4a7a', light: '#f0a07a' });
   clouds(ctx, rng, { y: 250, count: 7, color: '#c46a6a', light: '#ffd09a' });
-  // Far islands, low and violet.
   ridge(ctx, rng, { x0: 0, x1: 640, baseY: 338, amp: 26, step: 60, color: '#5a4470', bottom: 346, texture: ['#6c5282', '#4c3a62'] });
-  // The headland and the lighthouse: darkest values against the brightest sky.
   ridge(ctx, rng, { x0: 690, x1: 1120, baseY: 300, amp: 50, step: 46, color: '#2a2440', bottom: 346, texture: ['#382f52', '#1e1a30'] });
   paintShape(ctx, rng, polyPath([[820, 346], [860, 238], [950, 232], [1000, 346]]), '#221d36', { texture: ['#30294a', '#18142a'], box: [820, 230, 180, 120], count: 90 });
   paintShape(ctx, rng, polyPath([[884, 240], [890, 128], [916, 128], [922, 240]]), '#2c2442', { texture: ['#3e3460', '#211b34'], box: [880, 120, 50, 130], count: 60, edge: '#120e1e' });
@@ -30,7 +26,6 @@ export function paintHarbour(ctx, rng) {
   for (let y = 150; y < 236; y += 22) ctx.fillRect(887, y, 33, 6);
   paintShape(ctx, rng, rectPath(884, 106, 38, 24), '#1a1828', { edge: '#0e0b16' });
   paintShape(ctx, rng, polyPath([[880, 108], [903, 88], [926, 108]]), '#2a2238', { edge: '#0e0b16' });
-  // Sea, with the boat lantern and quay lamp reflected.
   water(ctx, rng, {
     y: 345,
     h: 135,
@@ -42,7 +37,6 @@ export function paintHarbour(ctx, rng) {
   paintBoat(ctx, rng);
   paintChandleryFront(ctx, rng);
   paintCliffSteps(ctx, rng);
-  // The quay: boards running across, a dark edge beam, pilings.
   planks(ctx, rng, { x: 0, y: 478, w: 1280, h: 162, n: 9, colors: ['#5a4036', '#4e372f', '#634639'] });
   wash(ctx, 0, 478, 1280, 162, [[0, 'rgba(20,14,30,0.35)'], [0.4, 'rgba(20,14,30,0)'], [1, 'rgba(10,8,20,0.35)']]);
   paintShape(ctx, rng, rectPath(0, 466, 1280, 16), '#2a1d1c', { texture: ['#3a2a26', '#1a1214'], box: [0, 466, 1280, 16], count: 120, edge: '#140e12' });
@@ -56,7 +50,6 @@ export function paintHarbour(ctx, rng) {
 }
 
 function paintBoat(ctx, rng) {
-  // Mast and furled sail.
   paintShape(ctx, rng, rectPath(166, 188, 8, 238), '#4a3426', { edge: '#1b1426' });
   paintShape(ctx, rng, polyPath([[174, 210], [250, 380], [176, 384]]), '#c9b28a', { texture: ['#e0cca4', '#a89070'], box: [170, 200, 90, 190], count: 70, angle: 1.2, edge: '#1b1426' });
   ctx.strokeStyle = '#1b1426';
@@ -67,7 +60,6 @@ function paintBoat(ctx, rng) {
   ctx.moveTo(174, 190);
   ctx.lineTo(262, 290);
   ctx.stroke();
-  // Hull.
   paintShape(ctx, rng, (c) => {
     c.moveTo(40, 408);
     c.lineTo(296, 404);
@@ -81,7 +73,6 @@ function paintBoat(ctx, rng) {
   ctx.fillStyle = '#1b1426';
   ctx.font = 'italic bold 15px Georgia, serif';
   ctx.fillText('Dabchick', 150, 448);
-  // Lantern on its pole: second focal light.
   ctx.strokeStyle = '#1b1426';
   ctx.lineWidth = 3;
   ctx.beginPath();
@@ -97,7 +88,6 @@ function paintChandleryFront(ctx, rng) {
     texture: ['#5a6c82', '#3a485a', '#6a7a8e'], box: [1052, 170, 240, 312], count: 380, angle: Math.PI / 2, spread: 0.05, len: [20, 60], edge: '#1b1426',
   });
   paintShape(ctx, rng, polyPath([[1040, 254], [1166, 164], [1292, 232], [1292, 246], [1166, 180], [1040, 268]]), '#2a2238', { edge: '#1b1426' });
-  // Warm door and window.
   paintShape(ctx, rng, rectPath(1116, 374, 88, 106), '#ffbe6a', { texture: ['#ffd89a', '#e8964a'], box: [1116, 374, 88, 106], count: 60, edge: '#1b1426' });
   paintShape(ctx, rng, rectPath(1126, 384, 32, 96), '#6a3a26', { edge: '#1b1426' });
   glow(ctx, 1160, 430, 110, '#ffae5a', 0.45);
@@ -105,7 +95,6 @@ function paintChandleryFront(ctx, rng) {
   ctx.fillStyle = '#1b1426';
   ctx.fillRect(1083, 380, 2, 46);
   ctx.fillRect(1066, 402, 36, 2);
-  // Hanging sign.
   ctx.strokeStyle = '#1b1426';
   ctx.lineWidth = 2;
   ctx.beginPath();
@@ -125,7 +114,6 @@ function paintChandleryFront(ctx, rng) {
 }
 
 function paintCliffSteps(ctx, rng) {
-  // Path climbing from the quay up behind the chandlery toward the headland.
   paintShape(ctx, rng, polyPath([[930, 482], [990, 400], [1050, 340], [1060, 352], [1036, 482]]), '#46405a', { texture: ['#5a5270', '#36304a'], box: [930, 340, 130, 144], count: 80 });
   for (let i = 0; i < 6; i++) {
     const y = 470 - i * 14;
@@ -191,7 +179,6 @@ function paintLamppost(ctx, rng) {
 }
 
 function paintClutter(ctx, rng) {
-  // Crates, a rope coil and a lobster pot so the quay feels worked, not empty.
   const crate = (x, y, w, h) => {
     paintShape(ctx, rng, rectPath(x, y, w, h), '#7a5636', { texture: ['#8a6644', '#5a3e26'], box: [x, y, w, h], count: 40, edge: '#1b1426' });
     ctx.strokeStyle = '#3a2618';
@@ -216,7 +203,6 @@ function paintClutter(ctx, rng) {
     ctx.stroke();
   }
   ctx.restore();
-  // Lobster pot.
   ctx.strokeStyle = '#2a1d1c';
   ctx.lineWidth = 2;
   ctx.beginPath();
@@ -231,10 +217,8 @@ function paintClutter(ctx, rng) {
   strokes(ctx, rng, [0, 600, 1280, 40], { count: 60, colors: ['#2a1d1c'], len: [10, 30], width: [1, 2], alpha: [0.2, 0.4] });
 }
 
-/** Animated and state-dependent layer: bell, basket of herring, flickering lamps, drifting fog. */
 export function liveHarbour(ctx, s, t, fx) {
   drawBell(ctx, t, fx.bellSwing);
-  // Herring basket.
   ctx.save();
   ctx.fillStyle = '#9a7040';
   ctx.strokeStyle = '#1b1426';
@@ -280,7 +264,6 @@ const HARBOUR_GULLS = [
   { x: 900, y: 60, speed: 12, flap: 4, size: 0.7 },
 ];
 
-/** Festival lights strung from the boat's mast to the bell post: warm points over the quay. */
 function drawStringLights(ctx, t) {
   const a = [172, 196];
   const b = [540, 370];
@@ -302,19 +285,6 @@ function drawStringLights(ctx, t) {
     ctx.arc(x, y + 5, 4, 0, Math.PI * 2);
     ctx.fill();
     glow(ctx, x, y + 5, 22, colors[i % colors.length], 0.45 * on);
-  }
-  ctx.restore();
-}
-
-export function drawFog(ctx, t, y, alpha) {
-  ctx.save();
-  for (let i = 0; i < 7; i++) {
-    const x = ((t * (12 + i * 3) + i * 260) % 1700) - 220;
-    const g = ctx.createRadialGradient(x, y + i * 14, 0, x, y + i * 14, 220);
-    g.addColorStop(0, rgba('#c8c0e0', alpha));
-    g.addColorStop(1, rgba('#c8c0e0', 0));
-    ctx.fillStyle = g;
-    ctx.fillRect(x - 220, y + i * 14 - 80, 440, 160);
   }
   ctx.restore();
 }

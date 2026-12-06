@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
-# Render the four judge screenshots from the game's own ?shot= staging and save them as JPEGs
-# (whole frames, re-encoded only, never edited) under screenshots/.
+# Render the four judge screenshots: each moment in tools/shots.json is passed to the game as
+# ?shot=<json>, staged by game/src/shots.js and drawn by the game's own renderer in Chromium via the
+# judge-check; the whole frames are then re-encoded as JPEGs under screenshots/ (never edited).
 set -euo pipefail
 cd "$(dirname "$0")/.."
-node ~/.makefun/judge-check.mjs game '/?shot=cover' '/?shot=journal' '/?shot=talk' '/?shot=ending' --shots .shots --wait 2500
+mapfile -t urls < <(node -e "for (const s of require('./tools/shots.json')) console.log('/?shot=' + encodeURIComponent(JSON.stringify(s.spec)))")
+mapfile -t names < <(node -e "for (const s of require('./tools/shots.json')) console.log(s.name)")
+node ~/.makefun/judge-check.mjs game "${urls[@]}" --shots .shots --wait 2500
 rm -f screenshots/*
-names=(1-cover 2-journal-map-and-puzzle-chain 3-dialogue-and-memory 4-endings)
-for i in 0 1 2 3; do
+for i in "${!names[@]}"; do
   python3 -I -c "from PIL import Image; import sys; Image.open(sys.argv[1]).convert('RGB').save(sys.argv[2], quality=88, optimize=True)" \
     ".shots/0$((i + 1)).png" "screenshots/${names[$i]}.jpg"
 done

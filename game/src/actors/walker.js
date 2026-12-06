@@ -1,5 +1,4 @@
-// Wren's movement: walk straight to a floor point at a brisk pace, facing the way she goes,
-// with a stride phase the character painter turns into swinging legs.
+// Wren's walking: brisk straight-line moves on the floor band, with a stride phase.
 
 import { clampToFloor } from '../world/rooms.js';
 

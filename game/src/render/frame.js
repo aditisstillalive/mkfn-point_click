@@ -1,19 +1,18 @@
-// One frame, back to front: painted room, live layer, characters by depth, front layer, hotspot
-// cues, speech, memory card, telemetry, the satchel panel, overlays, and finally the cursor.
+// One frame, back to front: room, actors, hotspot cues, speech, HUD, panel, cursor.
 
 import { ROOMS, depthScale } from '../world/rooms.js';
 import { castIn, castMember } from '../world/cast.js';
-import { ROOM_PAINTERS, roomBackground } from '../paint/rooms/index.js';
-import { drawWren } from '../paint/characters.js';
-import { drawSpeech } from '../ui/speech.js';
+import { drawSpeech, speechLayout } from '../ui/speech.js';
 import { drawPanel } from '../ui/panel.js';
 import { drawHud, drawToasts } from '../ui/hud.js';
-import { drawCursor } from '../ui/cursor.js';
+import { drawCursor, cursorLabelBox } from '../ui/cursor.js';
 import { drawHotspotOutline, drawHotspotReveal } from '../ui/hotspots.js';
 import { drawMemoryCard } from '../ui/memory.js';
 import { drawJournal } from '../ui/journal.js';
 import { drawEnding } from '../ui/ending.js';
 import { drawTitle } from '../ui/title.js';
+import { ROOM_PAINTERS, roomBackground } from '../paint/rooms/index.js';
+import { drawWren } from '../paint/characters.js';
 
 function speakerAnchor(G, who) {
   if (who === 'wren') {
@@ -34,7 +33,6 @@ function drawActors(ctx, G) {
     draw: () => c.draw(ctx, { x: c.x, y: c.y, scale: c.scale, face: c.face, t: G.t + c.x, talking: G.speech?.who === c.id, specs: s.solved.includes('oil') }),
   }));
   actors.sort((a, b) => a.y - b.y).forEach((a) => a.draw());
-  // The front layer (a shop counter, say) hides the locals behind it; Wren always walks in front of it.
   if (painter.front) painter.front(ctx, s, G.t);
   const w = G.wren;
   drawWren(ctx, { x: w.x, y: w.y, scale: depthScale(room, w.y), face: w.face, phase: w.phase, moving: w.moving, t: G.t, talking: speaking === 'wren' && !!G.speech, light: painter.light });
@@ -61,14 +59,15 @@ export function renderFrame(ctx, G, mouse, thumbs) {
   ctx.restore();
 
   if (!G.overlay) {
-    if (G.reveal) drawHotspotReveal(ctx, G, room);
-    else drawHotspotOutline(ctx, G, G.hoverSpot);
+    const line = G.speech ?? (G.choices ? G.lastLine : null);
+    const anchor = line && speakerAnchor(G, line.who);
+    if (G.reveal) {
+      const keepClear = [line && speechLayout(ctx, line.text, anchor).box, cursorLabelBox(ctx, G, mouse)].filter(Boolean);
+      drawHotspotReveal(ctx, G, room, keepClear);
+    } else drawHotspotOutline(ctx, G, G.hoverSpot);
     if (G.talkingTo && (G.speech || G.choices)) drawMemoryCard(ctx, G, G.talkingTo, G.memoryCardX ?? 948);
-    if (G.speech) drawSpeech(ctx, G, speakerAnchor(G, G.speech.who));
-    else if (G.choices && G.lastLine) {
-      const echo = { ...G, speech: { ...G.lastLine, start: -1e9, resolve: () => {} } };
-      drawSpeech(ctx, echo, speakerAnchor(G, G.lastLine.who));
-    }
+    if (G.speech) drawSpeech(ctx, G, anchor);
+    else if (line) drawSpeech(ctx, { ...G, speech: { ...line, start: -1e9, resolve: () => {} } }, anchor);
     drawHud(ctx, G);
     drawToasts(ctx, G);
   }

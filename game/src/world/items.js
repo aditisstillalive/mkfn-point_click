@@ -13,7 +13,6 @@ export const ITEMS = {
   chart: { name: 'Tide chart', look: 'My own map of the cove. I drew the pools as little eyes.' },
 };
 
-/** Item-on-item combinations: key is the two ids sorted and joined with '+'. */
 export const COMBOS = {
   'boathook+herring': { say: "A herring on a stick is still a herring. The Admiral won't be fooled by presentation." },
   'dampmatches+oil': { say: 'Oil on damp matches makes oily damp matches. I need heat, not more wet.' },

@@ -1,8 +1,7 @@
-// The Lamp Room at the top of the tower: glass on every side, fog and black sea beyond, and the
-// great ringed lens at the centre. Focal point: the lens, which blazes in the pane's colour when lit.
+// The Lamp Room: glass all round, fog beyond; the great lens blazes in the pane colour.
 
 import { wash, glow, stars, water, paintShape, rectPath, finish, rgba } from '../brush.js';
-import { drawFog } from './harbour.js';
+import { drawFog } from '../brush.js';
 
 export const lamproomLight = '#c8d0ff';
 
@@ -10,16 +9,13 @@ export function paintLamproom(ctx, rng) {
   wash(ctx, 0, 0, 1280, 420, [[0, '#0c0e26'], [0.6, '#22285a'], [1, '#4a4a7a']]);
   stars(ctx, rng, { y0: 0, y1: 240, count: 160 });
   water(ctx, rng, { y: 360, h: 120, top: '#3a3e6a', bottom: '#0e1028', glints: ['#8a90c0', '#5a6090'] });
-  // Window mullions: the room is a glass drum.
   for (let i = 0; i < 9; i++) {
     const x = 20 + i * 155;
     paintShape(ctx, rng, rectPath(x, 0, 14, 480), '#1a1a26', { edge: '#06060e' });
   }
   paintShape(ctx, rng, rectPath(0, 80, 1280, 10), '#1a1a26', { edge: '#06060e' });
-  // Brass rail around the gallery.
   paintShape(ctx, rng, rectPath(0, 470, 1280, 12), '#b8903a', { edge: '#3a2a10' });
   for (let x = 30; x < 1280; x += 80) paintShape(ctx, rng, rectPath(x, 482, 6, 40), '#8a6a2a', { edge: '#3a2a10', edgeWidth: 1 });
-  // Floor: iron grating.
   wash(ctx, 0, 500, 1280, 140, [[0, '#2a2a36'], [1, '#14141c']]);
   ctx.strokeStyle = 'rgba(80,80,110,0.5)';
   ctx.lineWidth = 2;
@@ -35,13 +31,10 @@ export function paintLamproom(ctx, rng) {
     ctx.lineTo(1280, y);
     ctx.stroke();
   }
-  // Lens pedestal.
   paintShape(ctx, rng, rectPath(580, 430, 120, 90), '#3a3a4a', { texture: ['#4a4a5e', '#2a2a36'], box: [580, 430, 120, 90], count: 40, edge: '#06060e' });
-  // Pane rack.
   paintShape(ctx, rng, rectPath(176, 330, 136, 14), '#8a6a2a', { edge: '#3a2a10' });
   paintShape(ctx, rng, rectPath(176, 466, 136, 14), '#8a6a2a', { edge: '#3a2a10' });
   for (const x of [180, 240, 300]) paintShape(ctx, rng, rectPath(x, 330, 8, 150), '#8a6a2a', { edge: '#3a2a10' });
-  // Telescope on a tripod.
   ctx.save();
   ctx.strokeStyle = '#5a4a2a';
   ctx.lineWidth = 5;
@@ -63,11 +56,9 @@ export function liveLamproom(ctx, s, t) {
   const f = s.flags;
   const lit = s.solved.includes('lamp');
   const paneColor = f.pane === 'green' ? '#7dffb0' : f.pane === 'red' ? '#ff6a5a' : null;
-  // Ferry lights out in the fog.
   glow(ctx, 1150, 352, 20, '#ffd27a', 0.7 + Math.sin(t * 2) * 0.2);
   glow(ctx, 1176, 354, 16, '#ffd27a', 0.6 + Math.sin(t * 2 + 1) * 0.2);
   drawFog(ctx, t, 300, 0.2);
-  // The great lens: stacked brass rings with prism glass between.
   ctx.save();
   const cx = 640;
   for (let i = 0; i < 9; i++) {
@@ -83,7 +74,6 @@ export function liveLamproom(ctx, s, t) {
   ctx.strokeStyle = '#3a2a10';
   ctx.lineWidth = 3;
   ctx.strokeRect(cx - 112, 116, 224, 330);
-  // Burner at the core.
   ctx.fillStyle = f.oilFilled ? '#4a6a5a' : '#3a3a4a';
   ctx.fillRect(cx - 22, 280, 44, 60);
   ctx.strokeRect(cx - 22, 280, 44, 60);
@@ -92,7 +82,6 @@ export function liveLamproom(ctx, s, t) {
     glow(ctx, cx, 290, 380, paneColor, 0.7);
     glow(ctx, cx, 290, 120, '#ffffff', 0.6);
   } else if (paneColor) glow(ctx, cx, 290, 90, paneColor, 0.25);
-  // Red pane in the rack.
   if (!f.gotRed) {
     ctx.save();
     ctx.fillStyle = 'rgba(240,80,70,0.85)';

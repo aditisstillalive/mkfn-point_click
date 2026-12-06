@@ -18,7 +18,6 @@ export function wrap(ctx, text, maxWidth) {
   return lines;
 }
 
-/** Text with a dark outline so it reads over any part of a painting. */
 export function caption(ctx, text, x, y, { size = 20, color = '#fff4dc', align = 'left', weight = '', outline = 5 } = {}) {
   ctx.save();
   ctx.font = font(size, weight);
@@ -33,7 +32,6 @@ export function caption(ctx, text, x, y, { size = 20, color = '#fff4dc', align =
   ctx.restore();
 }
 
-/** Parchment card with an inked border, used by the journal, memory notes and ending cards. */
 export function card(ctx, x, y, w, h, { fill = '#efe2bd', edge = '#3a2a20', radius = 10, shadow = true } = {}) {
   ctx.save();
   if (shadow) {

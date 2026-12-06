@@ -1,5 +1,4 @@
-// Synthesised sound: surf and wind under everything, and a small voice for each action.
-// The audio context starts on the first click (browsers require a gesture); before that, silence.
+// Synthesised surf and per-action sounds; starts on the first click.
 
 let ac = null;
 let master = null;

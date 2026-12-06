@@ -1,10 +1,9 @@
-// Wren's journal, open with J: the left page is her hand-drawn chart of Gullhaven with a painted
-// thumbnail of every room she has walked, the right page is the night's puzzle chain, ticked off.
+// Wren's journal (J): painted chart of the rooms and the night's puzzle chain.
 
 import { card, font, wrap } from './text.js';
 import { ROOMS, ROOM_ORDER, countHotspots } from '../world/rooms.js';
 import { PUZZLE_CHAIN } from '../world/puzzles.js';
-import { memoryCount } from './hud.js';
+import { memoryCount } from '../core/state.js';
 
 const BOOK = { x: 48, y: 58, w: 1184, h: 570 };
 const LINKS = [['harbour', 'chandlery'], ['harbour', 'tidepools'], ['harbour', 'cliff'], ['cliff', 'lighthouse'], ['lighthouse', 'lamproom']];
@@ -14,7 +13,6 @@ export function drawJournal(ctx, G, thumbs) {
   ctx.save();
   ctx.fillStyle = 'rgba(8,6,16,0.6)';
   ctx.fillRect(0, 0, 1280, 640);
-  // Leather cover and two pages.
   ctx.fillStyle = '#4a2a1e';
   ctx.beginPath();
   ctx.roundRect(BOOK.x - 14, BOOK.y - 10, BOOK.w + 28, BOOK.h + 20, 16);
@@ -37,7 +35,6 @@ function drawChartPage(ctx, s, thumbs, x, y, w, h) {
   ctx.fillStyle = '#6a4a34';
   ctx.fillText(`${s.visited.length} of ${ROOM_ORDER.length} places walked  ·  ${countHotspots()} things to look at`, x + 8, y + 52);
   const area = { x: x + 4, y: y + 66, w: w - 8, h: h - 76 };
-  // Inked coastline.
   ctx.save();
   ctx.strokeStyle = 'rgba(60,90,120,0.55)';
   ctx.lineWidth = 2;
@@ -83,12 +80,15 @@ function drawChartPage(ctx, s, thumbs, x, y, w, h) {
       ctx.lineWidth = 4;
       ctx.strokeRect(rx - 3, ry - 3, tw + 6, th + 6);
     }
-    ctx.font = font(13, 'bold');
     ctx.textAlign = 'center';
     ctx.fillStyle = '#2a1a14';
-    const solvedHere = PUZZLE_CHAIN.filter((p) => p.room === id);
-    const done = solvedHere.filter((p) => s.solved.includes(p.id)).length;
-    ctx.fillText(`${ROOMS[id].name}  ${done}/${solvedHere.length}`, rx + tw / 2, ry + th + 17);
+    const stepsHere = PUZZLE_CHAIN.filter((p) => p.room === id);
+    const done = stepsHere.filter((p) => s.solved.includes(p.id)).length;
+    const label = stepsHere.length ? `${ROOMS[id].short}  ${done}/${stepsHere.length}` : ROOMS[id].short;
+    let size = 14;
+    do ctx.font = font(size--, 'bold');
+    while (ctx.measureText(label).width > tw && size > 9);
+    ctx.fillText(label, rx + tw / 2, ry + th + 22);
     ctx.restore();
   }
 }
@@ -106,7 +106,6 @@ function drawChainPage(ctx, s, x, y, w, h) {
     const done = s.solved.includes(step.id);
     const ready = step.needs.every((n) => s.solved.includes(n));
     ctx.save();
-    // Chain link from the step above.
     if (i > 0) {
       ctx.strokeStyle = '#8a6a4a';
       ctx.lineWidth = 2;

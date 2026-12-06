@@ -1,5 +1,4 @@
-// Spoken lines: a speech card over the speaker's head that types out fast and waits for a click
-// (or moves on by itself after a reading pause), with the speaker's name tag in their own colour.
+// Spoken lines: a typed-out speech card over the speaker, advanced by click or time.
 
 import { font, wrap } from './text.js';
 import { SPEAKERS } from '../world/cast.js';
@@ -16,7 +15,6 @@ export function speechAutoDone(G) {
   return G.t - sp.start > sp.text.length / TYPE_SPEED + 1.6 + sp.text.length * 0.035;
 }
 
-/** Click on a line: finish typing first, then advance. */
 export function advanceSpeech(G) {
   const sp = G.speech;
   if (!sp) return;
@@ -28,18 +26,25 @@ export function advanceSpeech(G) {
   sp.resolve();
 }
 
+export function speechLayout(ctx, text, anchor) {
+  ctx.save();
+  ctx.font = font(23);
+  const lines = wrap(ctx, text, 470);
+  const w = Math.max(...lines.map((l) => ctx.measureText(l).width)) + 40;
+  ctx.restore();
+  const h = lines.length * 30 + 26;
+  const x = Math.max(16, Math.min(1264 - w, anchor[0] - w / 2));
+  const y = Math.max(52, anchor[1] - h - 18);
+  return { lines, x, y, w, h, box: [x, y - 14, w, h + 28] };
+}
+
 export function drawSpeech(ctx, G, anchor) {
   const sp = G.speech;
   if (!sp) return;
   const who = SPEAKERS[sp.who];
   const shown = sp.text.slice(0, speechProgress(G));
   ctx.save();
-  ctx.font = font(23);
-  const lines = wrap(ctx, sp.text, 470);
-  const w = Math.max(...lines.map((l) => ctx.measureText(l).width)) + 40;
-  const h = lines.length * 30 + 26;
-  let x = Math.max(16, Math.min(1264 - w, anchor[0] - w / 2));
-  let y = Math.max(52, anchor[1] - h - 18);
+  const { lines, x, y, w, h } = speechLayout(ctx, sp.text, anchor);
   ctx.fillStyle = 'rgba(12,10,26,0.86)';
   ctx.strokeStyle = who.color;
   ctx.lineWidth = 2.5;
@@ -47,7 +52,6 @@ export function drawSpeech(ctx, G, anchor) {
   ctx.roundRect(x, y, w, h, 14);
   ctx.fill();
   ctx.stroke();
-  // Tail pointing at the speaker.
   const tx = Math.max(x + 24, Math.min(x + w - 24, anchor[0]));
   ctx.beginPath();
   ctx.moveTo(tx - 10, y + h);
@@ -58,7 +62,6 @@ export function drawSpeech(ctx, G, anchor) {
   ctx.fill();
   ctx.stroke();
   ctx.fillRect(tx - 9, y + h - 2, 18, 3);
-  // Name tag.
   ctx.font = font(15, 'bold');
   const nw = ctx.measureText(who.name).width + 18;
   ctx.fillStyle = who.color;
@@ -67,7 +70,6 @@ export function drawSpeech(ctx, G, anchor) {
   ctx.fill();
   ctx.fillStyle = '#16102a';
   ctx.fillText(who.name, x + 23, y + 4);
-  // The line itself, typed out.
   ctx.font = font(23);
   ctx.fillStyle = '#fff6e2';
   let left = shown.length;

@@ -1,0 +1,82 @@
+[
+  {
+    "name": "1-cover",
+    "spec": {
+      "state": {
+        "room": "harbour",
+        "visited": ["harbour", "chandlery", "tidepools"],
+        "inventory": ["chart", "boathook", "spectacles"],
+        "solved": ["brief", "hook", "specs"],
+        "flags": { "metTamsin": true, "metPell": true, "hasHook": true, "gotSpecs": true },
+        "memory": { "tamsin": [], "pell": [{ "text": "Asked nicely for the boathook", "kindness": 1 }], "admiral": [] }
+      },
+      "wren": [466, 614, -1],
+      "mouse": [664, 540],
+      "reveal": true,
+      "speech": { "who": "tamsin", "text": "The Admiral trades, love. Fish for shine, shine for fish. Always has." }
+    }
+  },
+  {
+    "name": "2-journal-map-and-puzzle-chain",
+    "spec": {
+      "state": {
+        "room": "lighthouse",
+        "visited": ["harbour", "chandlery", "tidepools", "cliff", "lighthouse", "lamproom"],
+        "inventory": ["chart", "oil", "greenpane", "dampmatches"],
+        "solved": ["brief", "hook", "specs", "oil", "herring", "key", "door", "glass"],
+        "flags": { "doorOpen": true, "gotGlass": true, "hasHook": true, "gotSpecs": true },
+        "memory": {
+          "tamsin": [{ "text": "Asked before taking a herring", "kindness": 1 }, { "text": "Said Orrin’s name aloud", "kindness": 1 }],
+          "pell": [{ "text": "Asked nicely for the boathook", "kindness": 1 }, { "text": "Brought back his spectacles", "kindness": 1 }],
+          "admiral": [{ "text": "Traded the key for a herring, fair and square", "kindness": 0 }]
+        }
+      },
+      "wren": [500, 590, 1],
+      "mouse": [1150, 690],
+      "overlay": "journal"
+    }
+  },
+  {
+    "name": "3-dialogue-and-memory",
+    "spec": {
+      "state": {
+        "room": "chandlery",
+        "visited": ["harbour", "chandlery", "tidepools", "cliff"],
+        "inventory": ["chart", "boathook", "spectacles", "herring"],
+        "solved": ["brief", "hook", "specs", "herring"],
+        "flags": { "metTamsin": true, "metPell": true, "hasHook": true, "gotSpecs": true, "basketEmpty": true },
+        "memory": {
+          "tamsin": [{ "text": "Asked before taking a herring", "kindness": 1 }],
+          "pell": [{ "text": "Asked nicely for the boathook", "kindness": 1 }, { "text": "Gave Bosun a scratch", "kindness": 0 }],
+          "admiral": []
+        }
+      },
+      "wren": [470, 600, 1],
+      "mouse": [300, 664],
+      "talkingTo": "pell",
+      "lastLine": { "who": "pell", "text": "Hobb’s fever, the gale, the gull. Bad luck comes in threes on this island." },
+      "choices": ["I found your spectacles!", "What rattles in the MYSTERY jar?", "Do you know the Admiral?", "Why is the lamp dark?", "Bye, Mr Pell."]
+    }
+  },
+  {
+    "name": "4-endings",
+    "spec": {
+      "state": {
+        "room": "harbour",
+        "visited": ["harbour", "chandlery", "tidepools", "cliff", "lighthouse", "lamproom"],
+        "inventory": ["chart"],
+        "solved": ["brief", "hook", "specs", "oil", "herring", "key", "door", "glass", "matches", "lamp"],
+        "flags": { "pane": "green" },
+        "linesHeard": 71,
+        "endingsSeen": ["homecoming", "longway"],
+        "memory": {
+          "tamsin": [{ "text": "Asked before taking a herring", "kindness": 1 }, { "text": "Said Orrin’s name aloud", "kindness": 1 }],
+          "pell": [{ "text": "Asked nicely for the boathook", "kindness": 1 }, { "text": "Brought back his spectacles", "kindness": 1 }],
+          "admiral": [{ "text": "Traded the key for a herring, fair and square", "kindness": 0 }]
+        }
+      },
+      "t": 9,
+      "ending": "homecoming"
+    }
+  }
+]

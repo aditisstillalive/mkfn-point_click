@@ -1,7 +1,4 @@
-// Game state: where Wren is, what she carries, what she has solved, and what each character remembers.
-// Saved to localStorage after every change so a reload continues the night where it stopped.
-
-import { PUZZLE_CHAIN } from '../world/puzzles.js';
+// Game state, NPC memories and kindness, saved to localStorage after every change.
 
 const SAVE_KEY = 'gullhaven-save-v1';
 const ENDINGS_KEY = 'gullhaven-endings-v1';
@@ -42,7 +39,6 @@ export function isSolved(s, stepId) {
   return s.solved.includes(stepId);
 }
 
-/** A character files away something Wren did; kindness shifts the ending. */
 export function remember(s, who, text, kindness = 0) {
   if (s.memory[who].some((m) => m.text === text)) return false;
   s.memory[who].push({ text, kindness });
@@ -54,8 +50,8 @@ export function remembers(s, who, text) {
   return s.memory[who].some((m) => m.text === text);
 }
 
-export function progress(s) {
-  return { solved: s.solved.length, total: PUZZLE_CHAIN.length };
+export function memoryCount(s) {
+  return Object.values(s.memory).reduce((n, list) => n + list.length, 0);
 }
 
 export function saveGame(s) {

@@ -1,5 +1,4 @@
-// Turning the mouse into intent: what the cursor is over and what it will do, then on click, walk
-// there and do it. A new click always overrides the last, so Wren answers at once.
+// Mouse to intent: hover label, then walk there and act; a new click always overrides.
 
 import { ROOMS, spotAt } from '../world/rooms.js';
 import { ITEMS, COMBOS, comboKey } from '../world/items.js';
@@ -16,26 +15,21 @@ const VERB_WORD = { look: 'Look at', take: 'Take', talk: 'Talk to', use: 'Use', 
 export function describeHover(G, mouse) {
   const s = G.s;
   G.cursor = { verb: null, label: null, exitDir: 1 };
-  G.hoverSpot = null;
-  G.panelHover = null;
-  if (!mouse.inside || G.overlay || G.fading) {
-    G.actionText = G.s.held ? `Use ${ITEMS[G.s.held].name} on...` : 'Walk';
-    return;
-  }
+  G.hoverSpot = G.panelHover = null;
+  G.actionText = s.held ? `Use ${ITEMS[s.held].name} on...` : 'Walk';
+  if (!mouse.inside || G.overlay || G.fading) return;
+  const hit = mouse.y >= 640 && panelHit(G, mouse.x, mouse.y);
   if (G.choices) {
-    const hit = panelHit(G, mouse.x, mouse.y);
     G.choices.hover = hit?.type === 'choice' ? hit.index : -1;
     return;
   }
-  if (mouse.y >= 640) {
-    const hit = panelHit(G, mouse.x, mouse.y);
+  if (hit) {
     G.panelHover = hit;
-    if (hit?.type === 'slot' && hit.item) {
+    if (hit.type === 'slot' && hit.item) {
       const name = ITEMS[hit.item].name;
-      G.cursor.label = s.held && s.held !== hit.item ? `Use ${ITEMS[s.held].name} with ${name}` : name;
+      G.cursor.label = G.actionText = s.held && s.held !== hit.item ? `Use ${ITEMS[s.held].name} with ${name}` : name;
       G.cursor.verb = 'take';
     }
-    G.actionText = G.cursor.label ?? (s.held ? `Use ${ITEMS[s.held].name} on...` : 'Walk');
     return;
   }
   const spot = spotAt(ROOMS[s.room], s, mouse.x, mouse.y);
@@ -49,11 +43,10 @@ export function describeHover(G, mouse) {
       G.cursor.label = spot.verb === 'exit' ? spot.name : `${VERB_WORD[spot.verb]} ${spot.name}`;
       G.cursor.exitDir = spot.stand[0] < 640 ? -1 : 1;
     }
+    G.actionText = G.cursor.label;
   }
-  G.actionText = G.cursor.label ?? (s.held ? `Use ${ITEMS[s.held].name} on...` : 'Walk');
 }
 
-/** Run a script with the game locked to its lines and choices until it finishes. */
 export async function runScript(G, fn, talkingTo = null) {
   G.busy = true;
   G.talkingTo = talkingTo;
@@ -70,7 +63,7 @@ export async function runScript(G, fn, talkingTo = null) {
 function performAtSpot(G, spot, button) {
   const s = G.s;
   const script = scriptFor(s.room, spot.id);
-  const npc = castMember(spot.id) ? spot.id : spot.id === 'nest' ? 'admiral' : null;
+  const npc = spot.npc ?? (castMember(spot.id) ? spot.id : null);
   if (button === 2) return runScript(G, script.look ?? (async (api) => api.say('wren', `${spot.name}.`)));
   if (s.held) {
     const item = s.held;
@@ -88,14 +81,13 @@ function walkAndPerform(G, spot, button) {
   const pendingSame = G.pending && G.pending.spot === spot && spot.verb === 'exit' && !G.s.held;
   G.pending = { spot };
   if (pendingSame) {
-    // Double click on an exit: go now.
     G.pending = null;
     return G.changeRoom(spot.to, G.s.room);
   }
   walkTo(G.wren, room, spot.stand[0], spot.stand[1], () => {
     if (G.pending?.spot !== spot) return;
     G.pending = null;
-    G.wren.face = spot.face ?? G.wren.face;
+    G.wren.face = spot.rect[0] + spot.rect[2] / 2 >= G.wren.x ? 1 : -1;
     performAtSpot(G, spot, button);
   });
 }
@@ -143,7 +135,6 @@ export function handleClick(G, click) {
   const room = ROOMS[G.s.room];
   const spot = spotAt(room, G.s, click.x, click.y);
   if (spot && click.button === 2 && !G.s.held) {
-    // Looking needs no walk: Wren just turns to it.
     G.pending = null;
     G.wren.face = spot.rect[0] + spot.rect[2] / 2 > G.wren.x ? 1 : -1;
     return performAtSpot(G, spot, 2);

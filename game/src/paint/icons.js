@@ -124,7 +124,6 @@ const ICONS = {
   matchbox(ctx, box, tray) {
     shape(ctx, tray, (c) => c.rect(-20, -6, 40, 20));
     shape(ctx, box, (c) => c.rect(-22, -14, 34, 26));
-    ctx.fillStyle = '#d23a2c';
     for (let i = 0; i < 4; i++) {
       ctx.fillStyle = '#e8c88a';
       ctx.fillRect(10 + i * 3, -24 + i, 2, 14);

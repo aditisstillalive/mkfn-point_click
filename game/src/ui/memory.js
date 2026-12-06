@@ -1,5 +1,4 @@
-// The memory card: while Wren talks to someone, a note pinned beside the scene lists everything that
-// character remembers about her tonight, kind or otherwise, and what it does to her standing.
+// The memory card: what the character Wren is talking to remembers about her tonight.
 
 import { card, font, wrap } from './text.js';
 import { SPEAKERS } from '../world/cast.js';
@@ -12,7 +11,6 @@ export function drawMemoryCard(ctx, G, who, x = 948, y = 64) {
   const rows = list.flatMap((m) => wrap(ctx, m.text, w - 56).map((line, i) => ({ line, first: i === 0, k: m.kindness })));
   const h = 96 + Math.max(1, rows.length) * 22 + 34;
   card(ctx, x, y, w, h);
-  // Pin.
   ctx.fillStyle = '#c9452f';
   ctx.beginPath();
   ctx.arc(x + w / 2, y + 8, 7, 0, Math.PI * 2);
@@ -44,7 +42,6 @@ export function drawMemoryCard(ctx, G, who, x = 948, y = 64) {
     ctx.fillStyle = '#2a1a14';
     ctx.fillText(r.line, x + 42, ry);
   });
-  // Kindness meter across the bottom.
   const my = y + h - 26;
   ctx.font = font(13, 'bold');
   ctx.fillStyle = '#4a3424';

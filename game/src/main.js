@@ -44,7 +44,6 @@ const G = {
   statusEl: document.getElementById('status'),
 };
 G.api = createActions(G);
-// A read-only handle for the automated play-through in tools/playtest.mjs.
 window.gullhaven = G;
 
 let thumbCache = null;
@@ -64,26 +63,17 @@ G.changeRoom = (to, from) =>
     playSound('door');
     const start = G.t;
     const tick = () => {
-      const k = (G.t - start) / 0.16;
-      if (k < 1) {
-        G.fadeAlpha = k;
-        return requestAnimationFrame(tick);
-      }
-      if (G.s.room !== to) {
+      const k = (G.t - start) / 0.36;
+      if (k >= 0.45 && G.s.room !== to) {
         G.s.room = to;
         if (!G.s.visited.includes(to)) G.s.visited.push(to);
         spawnIn(to, from);
         saveGame(G.s);
       }
-      const back = G.t;
-      const tickIn = () => {
-        const j = (G.t - back) / 0.2;
-        G.fadeAlpha = Math.max(0, 1 - j);
-        if (j < 1) return requestAnimationFrame(tickIn);
-        G.fading = false;
-        resolve();
-      };
-      tickIn();
+      G.fadeAlpha = Math.max(0, 1 - Math.abs(k - 0.45) / 0.55);
+      if (k < 1) return requestAnimationFrame(tick);
+      G.fading = false;
+      resolve();
     };
     tick();
   });
@@ -138,7 +128,6 @@ function frame(now) {
     if (shot) continue;
     if (G.screen === 'title') {
       handleTitleClick(click);
-      // Clicks queued behind the one that started the game belong to the title, not the harbour.
       if (G.screen !== 'title') break;
     } else if (G.overlay === 'ending') handleEndingClick();
     else handleClick(G, click);
@@ -155,7 +144,6 @@ function frame(now) {
   G.fx.shake *= 0.9;
   G.fx.bellSwing *= 0.97;
   describeHover(G, input);
-  if (shot) Object.assign(G, G.shotOverrides ?? {});
 
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.fillStyle = '#0b0d14';
