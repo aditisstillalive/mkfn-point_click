@@ -24,8 +24,8 @@ export function drawHotspotOutline(ctx, G, spot) {
 export function drawHotspotReveal(ctx, G, room) {
   for (const spot of visibleSpots(room, G.s)) {
     const [x, y, w, h] = spot.rect;
-    const cx = x + w / 2;
-    const cy = Math.max(70, Math.min(600, y + h / 2));
+    // `mark` places the marker where it hides nothing important (above a bell, say).
+    const [cx, cy] = spot.mark ?? [x + w / 2, Math.max(70, Math.min(600, y + h / 2))];
     const color = VERB_COLORS[spot.verb];
     ctx.save();
     const r = 9 + Math.sin(G.t * 5 + x) * 2;

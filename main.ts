@@ -7,7 +7,7 @@
 //
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier, DossierError, type DossierCaps } from './vendor/makefun-game.ts';
@@ -32,9 +32,26 @@ function copyEntryFiles(): void {
   if (existsSync(shots)) cpSync(shots, join(outputDir, 'screenshots'), { recursive: true });
 }
 
+/** Refuse early, with a readable reason, anything the scorer's screenshots row would refuse. */
+function checkScreenshots(): string[] {
+  const dir = join(repoRoot, 'screenshots');
+  if (!existsSync(dir)) return ['screenshots/ is missing'];
+  const shots = readdirSync(dir).filter((n) => !n.startsWith('.')).sort();
+  const problems: string[] = [];
+  if (shots.length < 3 || shots.length > 4) problems.push(`screenshots/ holds ${shots.length} images (3 to 4 wanted)`);
+  for (const name of shots) {
+    const bytes = statSync(join(dir, name)).size;
+    if (bytes > caps.screenshots!.max_bytes!) problems.push(`screenshots/${name} is ${bytes} bytes (max ${caps.screenshots!.max_bytes})`);
+    if (!/\.(png|jpe?g)$/i.test(name)) problems.push(`screenshots/${name} is not a PNG or JPEG`);
+  }
+  return problems;
+}
+
 function writeDossier(): void {
   try {
-    writeFileSync(join(outputDir, 'dossier.json'), buildDossier(outputDir, caps));
+    const dossier = buildDossier(outputDir, caps);
+    writeFileSync(join(outputDir, 'dossier.json'), dossier);
+    console.log(`main.ts: handed in Lamplight at Gullhaven: game/ and screenshots/ copied, dossier.json ${Buffer.byteLength(dossier)} bytes`);
   } catch (err) {
     if (!(err instanceof DossierError)) throw err;
     console.error(`main.ts: no dossier.json written: ${err.message}`);
@@ -42,5 +59,7 @@ function writeDossier(): void {
   }
 }
 
+const screenshotProblems = checkScreenshots();
+for (const p of screenshotProblems) console.error(`main.ts: ${p}`);
 copyEntryFiles();
 writeDossier();

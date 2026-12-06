@@ -1,7 +1,7 @@
 // Gullhaven Harbour at dusk. Focal point: the dark lighthouse cut out against the last orange of the
 // sky, answered by the warm lantern on Tamsin's boat. Everything else is cool blue so those two pull the eye.
 
-import { wash, glow, stars, clouds, ridge, water, paintShape, rectPath, polyPath, planks, finish, strokes, rgba, mix } from '../brush.js';
+import { wash, glow, stars, clouds, gulls, ridge, water, paintShape, rectPath, polyPath, planks, finish, strokes, rgba, mix } from '../brush.js';
 
 export const harbourLight = '#ffb45a';
 
@@ -269,7 +269,41 @@ export function liveHarbour(ctx, s, t, fx) {
   glow(ctx, 1024, 320, 150 * flick, '#ffb45a', 0.4);
   glow(ctx, 262, 302, 90 * flick, '#ffb45a', 0.25);
   if (s.flags.pane) glow(ctx, 903, 118, 180, s.flags.pane === 'green' ? '#7dffb0' : '#ff6a5a', 0.6);
+  gulls(ctx, t, HARBOUR_GULLS);
+  drawStringLights(ctx, t);
   drawFog(ctx, t, 300, 0.22);
+}
+
+const HARBOUR_GULLS = [
+  { x: 300, y: 150, speed: 18, flap: 5, size: 1.1 },
+  { x: 380, y: 176, speed: 16, flap: 6, size: 0.8 },
+  { x: 900, y: 60, speed: 12, flap: 4, size: 0.7 },
+];
+
+/** Festival lights strung from the boat's mast to the bell post: warm points over the quay. */
+function drawStringLights(ctx, t) {
+  const a = [172, 196];
+  const b = [540, 370];
+  ctx.save();
+  ctx.strokeStyle = 'rgba(20,14,24,0.9)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(a[0], a[1]);
+  ctx.quadraticCurveTo((a[0] + b[0]) / 2, b[1] + 40, b[0], b[1]);
+  ctx.stroke();
+  const colors = ['#ffd27a', '#ff9a6a', '#9ff0c0', '#ffe9b8'];
+  for (let i = 1; i < 12; i++) {
+    const k = i / 12;
+    const x = (1 - k) * (1 - k) * a[0] + 2 * (1 - k) * k * ((a[0] + b[0]) / 2) + k * k * b[0];
+    const y = (1 - k) * (1 - k) * a[1] + 2 * (1 - k) * k * (b[1] + 40) + k * k * b[1];
+    const on = 0.7 + Math.sin(t * 2 + i * 1.7) * 0.3;
+    ctx.fillStyle = colors[i % colors.length];
+    ctx.beginPath();
+    ctx.arc(x, y + 5, 4, 0, Math.PI * 2);
+    ctx.fill();
+    glow(ctx, x, y + 5, 22, colors[i % colors.length], 0.45 * on);
+  }
+  ctx.restore();
 }
 
 export function drawFog(ctx, t, y, alpha) {

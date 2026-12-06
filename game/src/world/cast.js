@@ -10,8 +10,8 @@ export const SPEAKERS = {
 };
 
 export const CAST = [
-  { id: 'tamsin', room: 'harbour', x: 338, y: 578, scale: 1.0, face: 1, head: 196, draw: drawTamsin },
-  { id: 'pell', room: 'chandlery', x: 640, y: 440, scale: 1.0, face: -1, head: 268, draw: drawPell },
+  { id: 'tamsin', room: 'harbour', x: 338, y: 584, scale: 1.14, face: 1, head: 196, draw: drawTamsin },
+  { id: 'pell', room: 'chandlery', x: 640, y: 450, scale: 1.18, face: -1, head: 268, draw: drawPell },
   { id: 'admiral', room: 'cliff', x: 760, y: 236, scale: 1.0, face: -1, head: 100, draw: drawAdmiral },
 ];
 

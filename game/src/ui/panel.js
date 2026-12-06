@@ -18,7 +18,7 @@ export function slotRect(i) {
 }
 
 export function choiceRect(i) {
-  return [24, 656 + i * 23.5, 1030, 23];
+  return [24, 656 + i * 23.5, 700, 23];
 }
 
 export function panelHit(G, x, y) {
@@ -150,7 +150,32 @@ function drawChoices(ctx, G) {
   });
   ctx.font = font(13);
   ctx.fillStyle = '#a898b8';
-  ctx.fillText('Click a line', 1100, 764);
-  ctx.fillText('or press its number', 1100, 782);
+  ctx.fillText('Click a line, or press its number', 34, 790);
+  drawMiniSatchel(ctx, G);
   ctx.restore();
+}
+
+/** While talking, the satchel shrinks to the right so Wren can see what she could mention. */
+function drawMiniSatchel(ctx, G) {
+  const x0 = 760;
+  ctx.font = font(13, 'bold');
+  ctx.fillStyle = '#c9a86a';
+  ctx.fillText(`SATCHEL  ${G.s.inventory.length} / ${SLOT.count}`, x0, 660);
+  for (let i = 0; i < SLOT.count; i++) {
+    const x = x0 + (i % 4) * 128;
+    const y = 670 + Math.floor(i / 4) * 62;
+    ctx.fillStyle = 'rgba(0,0,0,0.35)';
+    ctx.strokeStyle = 'rgba(200,160,100,0.45)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.roundRect(x, y, 120, 54, 8);
+    ctx.fill();
+    ctx.stroke();
+    const id = G.s.inventory[i];
+    if (!id) continue;
+    drawIcon(ctx, id, x + 28, y + 27, 0.72);
+    ctx.font = font(13, 'bold');
+    ctx.fillStyle = '#f0dcb0';
+    ctx.fillText(ITEMS[id].short ?? ITEMS[id].name, x + 54, y + 32);
+  }
 }

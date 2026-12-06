@@ -146,7 +146,9 @@ function frame(now) {
     else if (G.screen === 'play') handleKey(G, key);
   }
   if (G.speech && !shot && speechAutoDone(G) && !G.choices) advanceSpeech(G);
+  const stride = Math.floor(G.wren.phase / Math.PI);
   stepWalker(G.wren, dt);
+  if (G.wren.moving && Math.floor(G.wren.phase / Math.PI) !== stride) playSound('step');
   G.fx.shake *= 0.9;
   G.fx.bellSwing *= 0.97;
   describeHover(G, input);

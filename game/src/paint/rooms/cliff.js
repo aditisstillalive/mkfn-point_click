@@ -1,7 +1,7 @@
 // The Cliff Path: wind-combed grass, Orrin's memorial stone, the Admiral's crag, and the foot of the
 // banded lighthouse filling the right of the frame. Focal point: the tower door, lit by the last sun.
 
-import { wash, glow, stars, clouds, water, paintShape, rectPath, polyPath, finish, strokes } from '../brush.js';
+import { wash, glow, stars, clouds, gulls, water, paintShape, rectPath, polyPath, finish, strokes } from '../brush.js';
 import { drawFog } from './harbour.js';
 
 export const cliffLight = '#ffb878';
@@ -144,5 +144,10 @@ export function liveCliff(ctx, s, t) {
     ctx.stroke();
   }
   ctx.restore();
+  gulls(ctx, t, [
+    { x: 200, y: 120, speed: 22, flap: 5, size: 1.0 },
+    { x: 260, y: 150, speed: 20, flap: 6, size: 0.8 },
+    { x: 600, y: 90, speed: 14, flap: 4, size: 0.6 },
+  ]);
   drawFog(ctx, t, 340, 0.16);
 }

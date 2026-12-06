@@ -38,7 +38,7 @@ const SHOTS = {
       solved: ['brief', 'hook', 'specs'],
       memory: { pell: ['pellPolite'] },
       flags: { metTamsin: true, metPell: true, hasHook: true, gotSpecs: true },
-      wren: [520, 606],
+      wren: [466, 614],
       face: -1,
       mouse: [664, 540],
     });

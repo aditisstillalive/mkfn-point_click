@@ -9,12 +9,12 @@ export const ROOMS = {
   harbour: {
     name: 'Gullhaven Harbour',
     mapPos: [0.25, 0.55],
-    floor: { x0: 70, x1: 1230, y0: 520, y1: 626, far: 0.82, near: 1.04 },
+    floor: { x0: 70, x1: 1230, y0: 520, y1: 626, far: 0.94, near: 1.16 },
     spawn: { start: [560, 590], chandlery: [1110, 560], cliff: [960, 528], tidepools: [120, 600] },
     spots: [
-      { id: 'tamsin', name: 'Tamsin', verb: 'talk', rect: [292, 420, 92, 160], stand: [430, 590], face: -1 },
+      { id: 'tamsin', name: 'Tamsin', verb: 'talk', rect: [284, 380, 110, 196], stand: [440, 594], face: -1 },
       { id: 'boat', name: 'The Dabchick (ferry boat)', verb: 'look', rect: [40, 300, 250, 170], stand: [300, 600], face: -1 },
-      { id: 'bell', name: 'Harbour bell', verb: 'use', rect: [508, 360, 64, 150], stand: [540, 590], face: -1 },
+      { id: 'bell', name: 'Harbour bell', verb: 'use', rect: [508, 360, 64, 150], stand: [540, 590], face: -1, mark: [560, 326] },
       { id: 'basket', name: 'Herring basket', verb: 'take', rect: [600, 500, 104, 64], stand: [660, 596], face: 1, when: (s) => !s.flags.basketEmpty },
       { id: 'notice', name: 'Notice board', verb: 'look', rect: [732, 372, 128, 112], stand: [796, 556], face: 1 },
       { id: 'lighthouse', name: 'The dark lighthouse', verb: 'look', rect: [868, 96, 70, 150], stand: [880, 540], face: 1 },
@@ -27,10 +27,10 @@ export const ROOMS = {
   chandlery: {
     name: "Pell's Chandlery",
     mapPos: [0.75, 0.78],
-    floor: { x0: 150, x1: 1180, y0: 528, y1: 628, far: 0.9, near: 1.08 },
+    floor: { x0: 150, x1: 1180, y0: 528, y1: 628, far: 1.0, near: 1.16 },
     spawn: { harbour: [200, 590] },
     spots: [
-      { id: 'pell', name: 'Pell the chandler', verb: 'talk', rect: [600, 250, 100, 170], stand: [560, 560], face: 1 },
+      { id: 'pell', name: 'Pell the chandler', verb: 'talk', rect: [590, 170, 110, 210], stand: [560, 560], face: 1 },
       { id: 'hookrack', name: 'Boathook on the wall', verb: 'take', rect: [236, 110, 70, 300], stand: [300, 560], face: -1, when: (s) => !s.flags.hasHook },
       { id: 'stove', name: 'Pot-bellied stove', verb: 'use', rect: [950, 250, 170, 270], stand: [930, 580], face: 1 },
       { id: 'jars', name: 'Shelf of jars', verb: 'look', rect: [360, 110, 210, 170], stand: [460, 548], face: -1 },
@@ -42,7 +42,7 @@ export const ROOMS = {
   tidepools: {
     name: 'The Tide Pools',
     mapPos: [0.0, 0.98],
-    floor: { x0: 150, x1: 1200, y0: 520, y1: 630, far: 0.84, near: 1.04 },
+    floor: { x0: 150, x1: 1200, y0: 520, y1: 630, far: 0.96, near: 1.16 },
     spawn: { harbour: [210, 560] },
     spots: [
       { id: 'pool', name: 'The deep pool', verb: 'look', rect: [520, 520, 230, 64], stand: [490, 600], face: 1 },
@@ -55,7 +55,7 @@ export const ROOMS = {
   cliff: {
     name: 'Cliff Path',
     mapPos: [0.5, 0.2],
-    floor: { x0: 90, x1: 1060, y0: 500, y1: 626, far: 0.8, near: 1.02 },
+    floor: { x0: 90, x1: 1060, y0: 500, y1: 626, far: 0.92, near: 1.14 },
     spawn: { harbour: [140, 596], lighthouse: [1020, 520] },
     spots: [
       { id: 'stone', name: 'Memorial stone', verb: 'look', rect: [372, 378, 104, 130], stand: [460, 560], face: -1 },
@@ -69,7 +69,7 @@ export const ROOMS = {
   lighthouse: {
     name: 'Lighthouse, Ground Floor',
     mapPos: [1.0, 0.36],
-    floor: { x0: 160, x1: 1000, y0: 530, y1: 628, far: 0.92, near: 1.08 },
+    floor: { x0: 160, x1: 1000, y0: 530, y1: 628, far: 1.02, near: 1.18 },
     spawn: { cliff: [220, 590], lamproom: [940, 560] },
     spots: [
       { id: 'drum', name: 'Oil drum', verb: 'look', rect: [190, 380, 110, 160], stand: [330, 580], face: -1 },
@@ -83,7 +83,7 @@ export const ROOMS = {
   lamproom: {
     name: 'The Lamp Room',
     mapPos: [1.0, 0.0],
-    floor: { x0: 220, x1: 1120, y0: 520, y1: 626, far: 0.9, near: 1.04 },
+    floor: { x0: 220, x1: 1120, y0: 520, y1: 626, far: 1.0, near: 1.14 },
     spawn: { lighthouse: [240, 590] },
     spots: [
       { id: 'lens', name: 'Great lens and burner', verb: 'use', rect: [520, 110, 240, 360], stand: [640, 560], face: 1 },

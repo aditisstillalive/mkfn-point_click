@@ -215,24 +215,58 @@ export function stars(ctx, rng, { y0 = 0, y1 = 260, count = 120, color = '#fff6d
   ctx.restore();
 }
 
-/** Soft cloud bank built from overlapping dabs. */
+/** Long brushed cloud banks: a dark body laid in horizontal sweeps, then lit along the underside
+ *  by the low sun, the way a gouache painter lays a dusk sky. */
 export function clouds(ctx, rng, { y, count = 8, color, light, width = 1280 }) {
   ctx.save();
+  ctx.lineCap = 'round';
   for (let c = 0; c < count; c++) {
     const cx = rng() * width;
-    const cy = y + rng.range(-30, 30);
-    const puffs = rng.int(6, 12);
-    for (let i = 0; i < puffs; i++) {
-      const px = cx + rng.range(-90, 90);
-      const py = cy + rng.range(-14, 10);
-      const r = rng.range(18, 46);
-      const g = ctx.createRadialGradient(px, py - r * 0.3, 0, px, py, r);
-      g.addColorStop(0, rgba(light, 0.35));
-      g.addColorStop(0.6, rgba(color, 0.28));
-      g.addColorStop(1, rgba(color, 0));
-      ctx.fillStyle = g;
-      ctx.fillRect(px - r, py - r, r * 2, r * 2);
+    const cy = y + rng.range(-34, 34);
+    const span = rng.range(120, 300);
+    const layers = rng.int(5, 9);
+    for (let i = 0; i < layers; i++) {
+      const ly = cy + (i - layers / 2) * 5;
+      const half = span * (1 - Math.abs(i - layers / 2) / layers) * rng.range(0.6, 1);
+      ctx.strokeStyle = rgba(color, rng.range(0.25, 0.5));
+      ctx.lineWidth = rng.range(6, 13);
+      ctx.beginPath();
+      ctx.moveTo(cx - half, ly + rng.range(-2, 2));
+      ctx.bezierCurveTo(cx - half / 3, ly - rng.range(2, 8), cx + half / 3, ly + rng.range(-4, 4), cx + half, ly + rng.range(-2, 2));
+      ctx.stroke();
     }
+    // Sunlit underside.
+    for (let i = 0; i < 4; i++) {
+      const ly = cy + layers * 2.5 + i * 2;
+      const half = span * rng.range(0.3, 0.7);
+      const off = rng.range(-span * 0.3, span * 0.3);
+      ctx.strokeStyle = rgba(light, rng.range(0.25, 0.55));
+      ctx.lineWidth = rng.range(2, 4);
+      ctx.beginPath();
+      ctx.moveTo(cx + off - half, ly);
+      ctx.quadraticCurveTo(cx + off, ly + rng.range(-2, 3), cx + off + half, ly);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+/** A few gulls wheeling in the sky: two-stroke wing shapes that flap with time. */
+export function gulls(ctx, t, flock) {
+  ctx.save();
+  ctx.strokeStyle = 'rgba(20,16,36,0.85)';
+  ctx.lineWidth = 2.2;
+  ctx.lineCap = 'round';
+  for (const [i, g] of flock.entries()) {
+    const x = ((g.x + t * g.speed) % 1500) - 110;
+    const y = g.y + Math.sin(t * 0.7 + i) * 10;
+    const flap = Math.sin(t * g.flap + i * 2) * 5;
+    const s = g.size;
+    ctx.beginPath();
+    ctx.moveTo(x - 12 * s, y - flap * s * 0.6);
+    ctx.quadraticCurveTo(x - 5 * s, y - 6 * s - flap * s * 0.3, x, y);
+    ctx.quadraticCurveTo(x + 5 * s, y - 6 * s - flap * s * 0.3, x + 12 * s, y - flap * s * 0.6);
+    ctx.stroke();
   }
   ctx.restore();
 }
